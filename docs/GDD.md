@@ -29,9 +29,11 @@ Each turn represents approximately 2-4 weeks of real time in-game (roughly July-
 
 ### Player Agency Philosophy
 
-The player controls **Thomas Jefferson's team**—not Thomas himself initially, but the broader independence movement leadership (John Adams, Benjamin Franklin, and your character who manages their operations). Early game focuses on gathering intelligence and building support; middle game centers on drafting and negotiating; end game focuses on securing the vote and finalizing dissemination.
+The player controls **the Committee of Five** as an anonymous collective body—not any single historical figure, but the unified group tasked with shepherding the Declaration through Congress. This includes John Adams, Benjamin Franklin, Roger Sherman, Robert Livingston, and Thomas Jefferson working together.
 
-This framing allows for historical flexibility—you're working *with* the Committee of Five rather than acting as Jefferson directly, which creates interesting dramatic tension between what history records and what the player attempts.
+Early game focuses on gathering intelligence and building support; middle game centers on drafting and negotiating; end game focuses on securing the vote and finalizing dissemination.
+
+This framing emphasizes collective action over individual heroism—you're orchestrating from behind the scenes, coordinating efforts across multiple colonies and delegates while remaining somewhat invisible in the political process.
 
 ---
 
@@ -966,15 +968,16 @@ Certain months affect gameplay differently:
 - Delegate stamina: -10% effectiveness per consecutive turn beyond turn 3
 - Travel time: All journeys take 1 additional day
 
-### Turn Length Options
+### Turn Pace Options
 
-Flexible pacing for different player preferences:
+Flexible pacing for different player preferences and historical accuracy levels:
 
-**Slow Play Mode (default):**
-- Take your time per decision
-- Detailed UI presentation
-- Full narrative exposition
-- Recommended: Casual players, historical accuracy seekers
+| Mode | Turn Duration | Total Turns | Description |
+|------|--------------|-------------|-------------|
+| **Rapid** | ~7 days/turn | 8 turns | Faster gameplay, condensed timeline—recommended for first playthroughs |
+| **Realistic** | 1 day/turn | ~57 turns | Historical accuracy, requires more event variety for extended engagement—recommended for maximum immersion |
+
+Both modes available in all difficulty settings. The realistic mode significantly increases content requirements but provides deeper historical authenticity.
 
 **Fast Forward Mode:**
 - Quick decision prompts
@@ -1388,24 +1391,32 @@ Event pool contains 50+ possibilities:
 ### Multi-Mode System
 
 **Historical Mode (Primary)**
-- Fixed timeline, accurate events
-- Educational value emphasized
+- Fixed timeline, historically accurate events
+- Serious educational tone prioritized
 - Single-player focused
+- One annotation per historical fact (Library of Congress / National Archives preferred)
+- All content kept PG rated
 
-**Sandbox Mode ("The Altered States") (Unlockable)**
+**Sandbox Mode: "The Altered States" (Unlockable)**
 - Removed timeline restrictions
 - Custom scenario creation
-- Alternate history branching:
- - What if Britain won battle of Saratoga?
- - What if France intervened earlier?
- - What if declaration never passed?
+- Alternate history branching: Anything goes within reason
+- Dramatic variety prioritized over accuracy
+- Entertainment-focused narrative
+- What if Britain won Battle of Saratoga?
+- What if France intervened earlier?
+- What if declaration never passed?
+- All content kept PG rated
 
 **Educational Mode (Classroom)**
+- Serious educational tone
 - Annotation overlays on historical events
+- One annotation per fact (Library of Congress / National Archives > Wikipedia)
 - Quiz checkpoints every 2 turns
 - Teacher dashboard integration
 - Group play capability (students vote collectively)
 - Learning analytics tracking student progress
+- All content kept PG rated
 
 ### Achievement System
 
@@ -2026,14 +2037,23 @@ No external database required—entire state fits in single file (~1-5MB dependi
 
 ### Save File Format
 
+**Save System Architecture:**
+
+Built for extensibility from day one:
+- **Primary storage:** Browser localStorage / IndexedDB
+- **Format:** Portable JSON objects (easily exportable/importable)
+- **No vendor lock-in:** Saves can theoretically be uploaded/downloaded anywhere
+- **Migration-ready:** Future cloud sync or backend changes won't break existing saves
+- Players can manually download their save files for backup or transfer between devices
+
 **File Structure:**
 ```
 saves/
-├── slot_1_2024-10-11.json # User-named slot
+├── slot_1_2024-10-11.json          # User-named slot
 ├── slot_2_2024-10-12.json
-├── autosave_turn3_2024-10-11.json # Turn-based auto-save
+├── autosave_turn3_2024-10-11.json  # Turn-based auto-save
 ├── checkpoint_victory_2024-10-10.json # Milestone checkpoint
-└── metadata.json # Slot index, timestamps, descriptions
+└── metadata.json                   # Slot index, timestamps, descriptions
 ```
 
 **Metadata Entry:**
