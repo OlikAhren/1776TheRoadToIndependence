@@ -202,12 +202,6 @@ export const useGameStore = create<GameState & GameActions>()(
           return { success: false, cost: 0, daysTravel: 0, message: `Insufficient postal subsidies in ${targetColony}!` }
         }
         
-        // Check if current location has a rider available to send
-        const currentColonyData = colonies.find(c => c.name === currentColony)
-        if (!currentColonyData || currentColonyData.postalRiders <= 0) {
-          return { success: false, cost: 0, daysTravel: 0, message: "No postal riders available at your current location!" }
-        }
-        
         // Transfer rider and deduct from colony's postal subsidies
         const currentColonyIndex = colonies.findIndex(c => c.name === currentColony)
         const targetColonyIndex = colonies.findIndex(c => c.name === targetColony)
