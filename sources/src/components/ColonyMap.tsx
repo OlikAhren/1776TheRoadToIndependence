@@ -57,7 +57,7 @@ const ColonyMap: React.FC = () => {
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(4, 1fr)',
-        gridTemplateRows: 'repeat(4, 1fr)',
+        gridTemplateRows: 'repeat(5, 1fr)', // Increased from 4 to 5 to fit all fields
         gap: '14px',
         height: 'calc(100% - 60px)'
       }}>
@@ -112,6 +112,20 @@ const ColonyMap: React.FC = () => {
               <div style={{ flexShrink: 0 }}>
                 <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#2C1B18' }}>
                   📊 Support: {supportPercent}%
+                </span>
+              </div>
+              
+              {/* Postal Subsidies */}
+              <div style={{ flexShrink: 0 }}>
+                <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#2C1B18' }}>
+                  💰 Subsidy: ${colony.postalSubsidies}
+                </span>
+              </div>
+              
+              {/* Postal Riders */}
+              <div style={{ flexShrink: 0 }}>
+                <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#2C1B18' }}>
+                  🐎 Riders: {colony.postalRiders}
                 </span>
               </div>
               
