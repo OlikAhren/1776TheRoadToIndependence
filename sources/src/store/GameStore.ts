@@ -196,9 +196,16 @@ export const useGameStore = create<GameState & GameActions>()(
           }
         }
         
-        // Check if current colony has enough postal subsidies
-        if (!currentColonyData || currentColonyData.postalSubsidies < finalCost) {
-          return { success: false, cost: 0, daysTravel: 0, message: "Insufficient postal subsidies in this colony!" }
+        // Check if target colony has enough postal subsidies
+        const targetColonyData = colonies.find(c => c.name === targetColony)
+        if (!targetColonyData || targetColonyData.postalSubsidies < finalCost) {
+          return { success: false, cost: 0, daysTravel: 0, message: `Insufficient postal subsidies in ${targetColony}!` }
+        }
+        
+        // Check if current location has a rider available to send
+        const currentColonyData = colonies.find(c => c.name === currentColony)
+        if (!currentColonyData || currentColonyData.postalRiders <= 0) {
+          return { success: false, cost: 0, daysTravel: 0, message: "No postal riders available at your current location!" }
         }
         
         // Transfer rider and deduct from colony's postal subsidies
