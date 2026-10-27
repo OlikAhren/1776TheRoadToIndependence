@@ -36,38 +36,38 @@ const createColoniesMap = (): Colony[] => {
     "New Hampshire": { x: 0.58, y: 0.15, size: 0.8 }
   }
 
-  // Initial postal couriers per colony
-  const initialCouriers: { [key: string]: number } = {
+  // Initial postal riders per colony
+  const initialRiders: { [key: string]: number } = {
     "Virginia": 5,
     "Pennsylvania": 3,
     "Massachusetts": 3,
-    "Maryland": 2,
-    "North Carolina": 2,
+    "Maryland": 3,
+    "North Carolina": 3,
     "Connecticut": 2,
     "New York": 2,
-    "South Carolina": 2,
+    "South Carolina": 1,
     "New Jersey": 1,
     "New Hampshire": 1,
     "Rhode Island": 0,
     "Georgia": 1,
-    "Delaware": 1
+    "Delaware": 0
   }
 
   // Initial postal subsidies per colony ($)
   const initialSubsidies: { [key: string]: number } = {
-    "Virginia": 80,
-    "Maryland": 80,
-    "North Carolina": 80,
-    "South Carolina": 80,
-    "Georgia": 80,
-    "Pennsylvania": 60,
-    "New York": 60,
-    "New Jersey": 60,
-    "Delaware": 60,
-    "Massachusetts": 40,
-    "Connecticut": 40,
-    "Rhode Island": 40,
-    "New Hampshire": 40
+    "Virginia": 20,
+    "Maryland": 20,
+    "North Carolina": 20,
+    "South Carolina": 20,
+    "Georgia": 20,
+    "Pennsylvania": 15,
+    "New York": 15,
+    "New Jersey": 15,
+    "Delaware": 15,
+    "Massachusetts": 10,
+    "Connecticut": 10,
+    "Rhode Island": 10,
+    "New Hampshire": 10
   }
 
   return Object.entries(colonyLayout).map(([name, coords], index) => {
@@ -84,9 +84,8 @@ const createColoniesMap = (): Colony[] => {
       x: coords.x,
       y: coords.y,
       size: coords.size,
-      postalCouriers: initialCouriers[name] || 0,
-      postalSubsidies: initialSubsidies[name] || 40,
-      availableFunds: initialSubsidies[name] || 40
+      postalRiders: initialRiders[name] || 0,
+      postalSubsidies: initialSubsidies[name] || 10
     }
   })
 }
@@ -94,8 +93,8 @@ const createColoniesMap = (): Colony[] => {
 const initialColonies = createColoniesMap()
 
 const defaultResources = {
-  funds: 100, // Starting funds in dollars
-  maxFunds: 100
+  personalFunds: 100, // Committee of Five personal funds (separate from colony postal subsidies)
+  maxPersonalFunds: 100
 }
 
 const defaultGameState: GameState = {
@@ -138,21 +137,21 @@ export const useGameStore = create<GameState & GameActions>()(
       },
       
       sendCorrespondence: (delegateId, targetColony) => {
-        const { delegates, resources, colonies, currentColony } = get()
+        const { delegates, colonies, currentColony } = get()
         const delegate = delegates.find(d => d.id === delegateId)
         
         if (!delegate) {
           return { success: false, cost: 0, daysTravel: 0 }
         }
         
-        // Check if there's a courier available in current colony
+        // Check if there's a rider available in current colony
         const currentColonyData = colonies.find(c => c.name === currentColony)
-        if (!currentColonyData || currentColonyData.postalCouriers <= 0) {
-          return { success: false, cost: 0, daysTravel: 0, message: "No postal couriers available in your current location!" }
+        if (!currentColonyData || currentColonyData.postalRiders <= 0) {
+          return { success: false, cost: 0, daysTravel: 0, message: "No postal riders available in your current location!" }
         }
         
         const travelDays = get().getTravelTime(delegate.colony, targetColony)
-        const baseCost = travelDays * 1 // $1 per day of travel (updated pricing!)
+        const baseCost = travelDays * 1 // $1 per day of travel
         
         // Apply or check for random events
         let finalCost = baseCost
@@ -178,7 +177,6 @@ export const useGameStore = create<GameState & GameActions>()(
             extraDelay = selectedEvent.delayMod
             eventApplied = true
             
-            // Show notification about negative event
             console.log(`⚠️ EVENT: ${selectedEvent.name} - Additional cost: $${selectedEvent.costMod}, Delay: +${selectedEvent.delayMod} day(s)`)
           } else {
             // POSITIVE EVENT (20% overall)
@@ -190,21 +188,20 @@ export const useGameStore = create<GameState & GameActions>()(
               { name: "Postmaster Fast Track Delivery", costMod: -2, delayMod: -1 }
             ]
             const selectedEvent = positives[Math.floor(Math.random() * positives.length)]
-            finalCost = Math.max(0, finalCost + selectedEvent.costMod) // Can't have negative cost
+            finalCost = Math.max(0, finalCost + selectedEvent.costMod)
             extraDelay = selectedEvent.delayMod
             eventApplied = true
             
-            // Show notification about positive event
-            console.log(`✓ EVENT: ${selectedEvent.name} - Savings: $${Math.abs(selectedEvent.costMod)}, Time Saved: ${Math.abs(selectedEvent.delayMod)} day(s)`)
+            console.log(`✓ EVENT: ${selectedEvent.name} - Savings: $${Math.abs(selectedEvent.costMod)}, Time Saved: ${Math.abs(extraDelay)} day(s)`)
           }
         }
         
-        // Final cost check
-        if (resources.funds < finalCost) {
-          return { success: false, cost: 0, daysTravel: 0, message: "Insufficient funds!" }
+        // Check if current colony has enough postal subsidies
+        if (!currentColonyData || currentColonyData.postalSubsidies < finalCost) {
+          return { success: false, cost: 0, daysTravel: 0, message: "Insufficient postal subsidies in this colony!" }
         }
         
-        // DEDUCT COSTS FROM CURRENT COLONY'S FUNDS AND TRANSFER COURIER
+        // Transfer rider and deduct from colony's postal subsidies
         const currentColonyIndex = colonies.findIndex(c => c.name === currentColony)
         const targetColonyIndex = colonies.findIndex(c => c.name === targetColony)
         
@@ -212,31 +209,24 @@ export const useGameStore = create<GameState & GameActions>()(
           return { success: false, cost: 0, daysTravel: 0, message: "Invalid colony selection!" }
         }
         
-        // Calculate new funds after deducting travel cost from current colony
-        const newFunds = resources.funds - finalCost
-        
         const newColonies = [...colonies]
         
-        // Decrease couriers from current colony and deduct their funds
+        // Decrease riders from current colony and deduct their subsidy costs
         newColonies[currentColonyIndex] = {
           ...newColonies[currentColonyIndex],
-          postalCouriers: newColonies[currentColonyIndex].postalCouriers - 1,
-          availableFunds: Math.max(0, newColonies[currentColonyIndex].availableFunds - finalCost)
+          postalRiders: newColonies[currentColonyIndex].postalRiders - 1,
+          postalSubsidies: Math.max(0, newColonies[currentColonyIndex].postalSubsidies - finalCost)
         }
         
-        // Increase couriers at target colony
+        // Increase riders at target colony (they don't pay costs)
         newColonies[targetColonyIndex] = {
           ...newColonies[targetColonyIndex],
-          postalCouriers: newColonies[targetColonyIndex].postalCouriers + 1
+          postalRiders: newColonies[targetColonyIndex].postalRiders + 1
         }
         
         set({
-          resources: {
-            ...resources,
-            funds: newFunds
-          },
           colonies: newColonies,
-          selectedDelegateId: null  // Auto-return to delegate list!
+          selectedDelegateId: null
         })
         
         return {
@@ -256,29 +246,23 @@ export const useGameStore = create<GameState & GameActions>()(
           return { success: false, cost: 0, daysTravel: 0 }
         }
         
-        // Check if there's a courier available in current colony
-        const currentColonyData = colonies.find(c => c.name === currentColony)
-        if (!currentColonyData || currentColonyData.postalCouriers <= 0) {
-          return { success: false, cost: 0, daysTravel: 0, message: "No postal couriers available in your current location!" }
-        }
-        
         // Meeting requires traveling to delegate's colony
         const travelDays = get().getTravelTime(currentColony, delegate.colony)
         const baseCost = travelDays * 3 // $3 per day for private meetings
         
-        // Check funds
-        if (resources.funds < baseCost) {
-          return { success: false, cost: 0, daysTravel: 0 }
+        // Check if personal funds are sufficient
+        if (resources.personalFunds < baseCost) {
+          return { success: false, cost: 0, daysTravel: 0, message: "Insufficient personal funds!" }
         }
         
-        // Deduct costs
-        const newFunds = resources.funds - baseCost
+        // Deduct costs from PERSONAL FUNDS (not from any colony's postal subsidies)
+        const newPersonalFunds = resources.personalFunds - baseCost
         set({
           resources: {
             ...resources,
-            funds: newFunds
+            personalFunds: newPersonalFunds
           },
-          selectedDelegateId: null,  // Auto-return to delegate list!
+          selectedDelegateId: null,
           currentColony: delegate.colony, // UPDATE CURRENT LOCATION
           currentDate: (() => {
             const today = new Date(currentDate)
@@ -289,7 +273,8 @@ export const useGameStore = create<GameState & GameActions>()(
               month: 'long', 
               day: 'numeric' 
             })
-          })()
+          })(),
+          colonies: colonies // Colonies remain UNCHANGED (no subsidy or rider changes)
         })
         
         return {
@@ -356,7 +341,7 @@ export const useGameStore = create<GameState & GameActions>()(
     }),
     {
       name: 'declaration1776-save',
-      version: 2,
+      version: 3,
       partialize: (state) => ({
         currentDate: state.currentDate,
         currentColony: state.currentColony,

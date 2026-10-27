@@ -18,14 +18,13 @@ export interface Colony {
   y: number
   size: number // Relative size for button display
   // Postal system variables
-  postalCouriers: number
-  postalSubsidies: number
-  availableFunds: number
+  postalRiders: number // Number of postal riders currently stationed here
+  postalSubsidies: number // Available funds ($) for this colony's postal operations
 }
 
 export interface ResourceLevels {
-  funds: number // Money for correspondence letters
-  maxFunds: number
+  personalFunds: number // Committee of Five personal funds (separate from colony postal subsidies)
+  maxPersonalFunds: number
 }
 
 export interface TravelInfo {
