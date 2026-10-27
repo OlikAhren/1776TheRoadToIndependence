@@ -38,14 +38,14 @@ const ResourceHUD: React.FC = () => {
         </div>
       </div>
       
-      {/* Funds Display */}
+      {/* Committee of Five Funds */}
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '11px', opacity: 0.7, marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Funds Available</div>
+        <div style={{ fontSize: '11px', opacity: 0.7, marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Committee of Five Funds</div>
         <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#D4AF37' }}>
-          ${resources.funds}
+          ${resources.personalFunds}
         </div>
         <div style={{ fontSize: '9px', opacity: 0.6, marginTop: '3px' }}>
-          (${resources.maxFunds} max)
+          (${resources.maxPersonalFunds} max)
         </div>
       </div>
       
