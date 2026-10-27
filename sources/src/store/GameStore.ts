@@ -211,17 +211,17 @@ export const useGameStore = create<GameState & GameActions>()(
         
         const newColonies = [...colonies]
         
-        // Decrease riders from current colony and deduct their subsidy costs
+        // Decrease riders from current colony (they send the mail)
         newColonies[currentColonyIndex] = {
           ...newColonies[currentColonyIndex],
-          postalRiders: newColonies[currentColonyIndex].postalRiders - 1,
-          postalSubsidies: Math.max(0, newColonies[currentColonyIndex].postalSubsidies - finalCost)
+          postalRiders: newColonies[currentColonyIndex].postalRiders - 1
         }
         
-        // Increase riders at target colony (they don't pay costs)
+        // Increase riders at target colony AND deduct their subsidy costs (they pay for the service!)
         newColonies[targetColonyIndex] = {
           ...newColonies[targetColonyIndex],
-          postalRiders: newColonies[targetColonyIndex].postalRiders + 1
+          postalRiders: newColonies[targetColonyIndex].postalRiders + 1,
+          postalSubsidies: Math.max(0, newColonies[targetColonyIndex].postalSubsidies - finalCost)
         }
         
         set({

@@ -208,7 +208,7 @@ const DelegatePanel: React.FC = () => {
             >
               📧 Mail Correspondence
               <div style={{ fontSize: '10px', fontWeight: 'normal', opacity: 0.9, marginTop: '5px' }}>
-                • Deducts from {delegate.colony}'s postal subsidies • Requires rider at current location
+                • Target colony pays postage ({delegate.colony}'s subsidies) • Requires rider at current location
               </div>
             </button>
           )
