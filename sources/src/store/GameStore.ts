@@ -99,7 +99,7 @@ const defaultResources = {
 
 const defaultGameState: GameState = {
   currentDate: 'June 7, 1776',
-  currentColony: 'Philadelphia', // Start in Pennsylvania
+  currentColony: 'Pennsylvania', // Starting location
   resources: defaultResources,
   delegates: initialDelegates,
   colonies: initialColonies,
