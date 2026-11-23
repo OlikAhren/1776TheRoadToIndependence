@@ -1,10 +1,21 @@
 import React from 'react'
-import { useGameStore } from '../store/GameStore'
+import { useGameStore, DEFAULT_COLONY_ID, DEBATE_EXTRA_DAYS, DEBATE_COST_PER_DELEGATE, FAILURE_DEADLINE_LABEL } from '../store/GameStore'
 import type { Delegate } from '../types/game'
 
 const DelegatePanel: React.FC = () => {
-  const { delegates, resources, getDelegateForColony, sendCorrespondence, meetPrivately, selectedColonyId, currentColony, colonies } = useGameStore()
+  const { delegates, resources, getDelegateForColony, sendCorrespondence, meetPrivately, selectedColonyId, currentColony, colonies, getTravelTime, getDaysUntilDeadline, colonySelectionCount, organizePublicDebate, gameStatus, showActionPopup } = useGameStore()
+  const [debateMessage, setDebateMessage] = React.useState<string | null>(null)
   const [selectedDelegate, setSelectedDelegate] = React.useState<string | null>(null)
+
+  // Any click on the map (including clicking the already-selected colony again) loads that
+  // colony's delegate list, so an open delegate detail is dropped on every colony click.
+  React.useEffect(() => {
+    setSelectedDelegate(null)
+    setDebateMessage(null)
+  }, [colonySelectionCount])
+
+  // Fall back to the default colony when nothing is selected (also covers older saves).
+  const effectiveColonyId = selectedColonyId ?? DEFAULT_COLONY_ID
 
   // Get profile style based on delegate profile
   const getProfileStyle = (profile: string): string => {
@@ -20,30 +31,105 @@ const DelegatePanel: React.FC = () => {
   }
 
   // Get delegates for currently selected colony (or all if none selected)
-  const colonyDelegates = selectedColonyId
-    ? getDelegateForColony(colonies.find(c => c.id === selectedColonyId)?.name || '')
+  const colonyDelegates = effectiveColonyId
+    ? getDelegateForColony(colonies.find(c => c.id === effectiveColonyId)?.name || '')
     : []
 
   // Get current colony name for header
-  const currentColonyName = colonies.find(c => c.id === selectedColonyId)?.name || 'Delegates'
+  const currentColonyName = colonies.find(c => c.id === effectiveColonyId)?.name || ''
+
+  // Organize a Public Debate availability (acts on the state shown in this panel)
+  const debateBaseCost = colonyDelegates.length * DEBATE_COST_PER_DELEGATE
+  const currentRideTime = currentColonyName ? getTravelTime(currentColony, currentColonyName) : 0
+  const debateBaseDays = currentColonyName ? currentRideTime + DEBATE_EXTRA_DAYS : 0
+  const debateDaysRemaining = getDaysUntilDeadline()
+  let debateDisabledReason: string | null = null
+  if (gameStatus !== 'playing') {
+    debateDisabledReason = 'The game is over — restart to play again.'
+  } else if (colonyDelegates.length === 0) {
+    debateDisabledReason = 'There are no delegates in this state.'
+  } else if (debateBaseDays > debateDaysRemaining) {
+    debateDisabledReason = `The debate cannot be completed before ${FAILURE_DEADLINE_LABEL} — it takes ${debateBaseDays} day(s) but only ${debateDaysRemaining} day(s) remain.`
+  } else if (resources.personalFunds < debateBaseCost) {
+    debateDisabledReason = `Not enough funds: the debate costs at least $${debateBaseCost} ($${DEBATE_COST_PER_DELEGATE} per delegate).`
+  }
+  const handleOrganizeDebate = () => {
+    const result = organizePublicDebate(currentColonyName)
+    setDebateMessage(result.success ? null : (result.message ?? 'The debate could not be organized.'))
+  }
 
   if (!selectedDelegate) {
     return (
-      <div className="delegate-list">
-        <h2>{currentColonyName} Delegates</h2>
-        <p style={{ fontSize: '13px', marginBottom: '15px', opacity: 0.7 }}>
-          {selectedColonyId
-            ? `Click a delegate from ${colonies.find(c => c.id === selectedColonyId)?.name || ''}`
-            : 'Please select a colony from the map to view its delegates'}
-        </p>
-
-        {colonyDelegates.length === 0 && (
-          <p style={{ fontSize: '12px', color: '#666', fontStyle: 'italic', marginBottom: '10px' }}>
-            Select a colony on the map to begin!
-          </p>
+      <div style={{ 
+        background: '#FFF8DC',
+        borderRadius: '16px',
+        overflow: 'hidden',
+        border: '3px solid #1A237E',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.15)',
+        fontFamily: '"Georgia", serif',
+        padding: '20px',
+        height: '100%',
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column'
+      }}>
+        <div style={{ flexShrink: 0 }}>
+        {effectiveColonyId ? (
+          <>
+            <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '15px', textAlign: 'center', color: '#2C1B18' }}>
+              {currentColonyName} Delegates
+            </h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '15px' }}>
+              <button
+                onClick={handleOrganizeDebate}
+                disabled={debateDisabledReason !== null}
+                title={debateDisabledReason ?? `Organize a Public Debate in ${currentColonyName}: ride + ${DEBATE_EXTRA_DAYS} days, $${DEBATE_COST_PER_DELEGATE} per delegate`}
+                aria-label={debateDisabledReason ? `Organize a Public Debate (unavailable: ${debateDisabledReason})` : 'Organize a Public Debate'}
+                style={{
+                  padding: '15px',
+                  background: debateDisabledReason ? '#ccc' : '#1A237E',
+                  color: debateDisabledReason ? '#666' : 'white',
+                  border: 'none',
+                  borderRadius: '8px',
+                  cursor: debateDisabledReason ? 'not-allowed' : 'pointer',
+                  fontWeight: 'bold',
+                  fontSize: '14px',
+                  textAlign: 'left',
+                  position: 'relative'
+                }}
+              >
+                🗣️ Organize a Public Debate
+                <div style={{ fontSize: '10px', fontWeight: 'normal', opacity: 0.9, marginTop: '5px' }}>
+                  • Requires a minimum of {debateBaseDays} day{debateBaseDays === 1 ? '' : 's'} + ${DEBATE_COST_PER_DELEGATE} per Delegate from Committee of Five Funds
+                </div>
+              </button>
+              {debateMessage && (
+                <p role="alert" style={{ fontSize: '12px', color: '#C62828', margin: '0' }}>{debateMessage}</p>
+              )}
+            </div>
+            <p style={{ fontSize: '16px', marginBottom: '10px', textAlign: 'center', color: '#2C1B18' }}>
+              <span style={{ fontWeight: 'bold' }}>Current Ride Time:</span> {currentRideTime} Day{currentRideTime === 1 ? '' : 's'}
+            </p>
+            <p style={{ fontSize: '12px', opacity: 0.7, marginBottom: '15px', textAlign: 'center', color: '#666' }}>
+              Click a delegate from {currentColonyName}
+            </p>
+          </>
+        ) : (
+          <>
+            <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '6px', textAlign: 'center', color: '#2C1B18' }}>
+              Please select a colony from the map to view its delegates.
+            </h2>
+          </>
         )}
+        </div>
 
-        <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
+        <div style={{ 
+          flex: 1,
+          minHeight: 0,
+          overflowY: 'auto',
+          display: 'flex',
+          flexDirection: 'column'
+        }}>
           {colonyDelegates.map((delegate: Delegate) => (
             <div
               key={delegate.id}
@@ -55,31 +141,27 @@ const DelegatePanel: React.FC = () => {
                 marginBottom: '10px',
                 borderRadius: '5px',
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                position: 'relative'
+                transition: 'all 0.2s ease'
               }}
               onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)'}
               onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
             >
-              {/* Committee of Five Badge */}
-              {delegate.committeeOfFive && (
-                <div style={{
-                  position: 'absolute',
-                  top: '-8px',
-                  right: '10px',
-                  background: '#D4AF37',
-                  color: '#2C1B18',
-                  padding: '2px 8px',
-                  borderRadius: '12px',
-                  fontSize: '9px',
-                  fontWeight: 'bold',
-                  boxShadow: '0 1px 3px rgba(0,0,0,0.2)'
-                }}>
-                  ★ Committee of Five
-                </div>
-              )}
-
-              <div style={{ fontWeight: 'bold', fontSize: '14px' }}>{delegate.name}</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ fontWeight: 'bold', fontSize: '14px' }}>{delegate.name}</div>
+                {(delegate.committeeOfFive || delegate.continentalCongressPresident) && (
+                  <div style={{
+                    background: '#D4AF37',
+                    color: '#2C1B18',
+                    padding: '2px 8px',
+                    borderRadius: '12px',
+                    fontSize: '9px',
+                    fontWeight: 'bold',
+                    boxShadow: '0 1px 3px rgba(0,0,0,0.2)'
+                  }}>
+                    {delegate.continentalCongressPresident ? '★ Continental Congress President' : '★ Committee of Five'}
+                  </div>
+                )}
+              </div>
               <div style={{ fontSize: '12px', opacity: 0.7 }}>{delegate.colony}</div>
               <div style={{ display: 'flex', gap: '15px', marginTop: '8px', fontSize: '11px' }}>
                 <span style={{ color: getProfileStyle(delegate.profile), fontWeight: 'bold' }}>
@@ -98,10 +180,35 @@ const DelegatePanel: React.FC = () => {
   const delegate = delegates.find(d => d.id === selectedDelegate)
   if (!delegate) return null
 
-  const isCommitteeOfFive = delegate.committeeOfFive || false
+  const isPresident = delegate.continentalCongressPresident || false
+  const isCommitteeOfFive = !!(delegate.committeeOfFive || isPresident)
+
+  // Deadline rule: a private meeting must be able to happen before July 2, 1776.
+  const meetingTravelDays = getTravelTime(currentColony, delegate.colony)
+  const meetingDaysRemaining = getDaysUntilDeadline()
+  const canMeetByDeadline = meetingTravelDays <= meetingDaysRemaining
+  const meetBlocked = isCommitteeOfFive
+  const meetEnabled = !meetBlocked && resources.personalFunds >= 3 && canMeetByDeadline
+  const meetTitle = meetBlocked
+    ? (isPresident ? 'The Continental Congress President cannot be met in private.' : 'Committee of Five members cannot be met in private.')
+    : !canMeetByDeadline
+    ? `Cannot meet: the meeting would happen after July 2, 1776 (${meetingTravelDays} day ride, ${meetingDaysRemaining} days left)`
+    : 'Meet this delegate in private'
 
   return (
-    <div className="delegate-detail">
+      <div className="delegate-detail" style={{ 
+        background: '#FFF8DC',
+        borderRadius: '16px',
+        overflow: 'hidden',
+        border: '3px solid #1A237E',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.15)',
+        fontFamily: '"Georgia", serif',
+        padding: '20px',
+        height: '100%',
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column'
+      }}>
       <button
         onClick={() => setSelectedDelegate(null)}
         style={{
@@ -113,11 +220,15 @@ const DelegatePanel: React.FC = () => {
           marginBottom: '15px',
           textAlign: 'left',
           padding: 0,
-          fontWeight: 'bold'
+          fontWeight: 'bold',
+          flexShrink: 0,
+          alignSelf: 'flex-start'
         }}
       >
         ← Back to delegates
       </button>
+
+      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
         <h2 style={{ margin: 0 }}>{delegate.name}</h2>
@@ -131,7 +242,7 @@ const DelegatePanel: React.FC = () => {
             fontWeight: 'bold',
             boxShadow: '0 1px 3px rgba(0,0,0,0.2)'
           }}>
-            ★ Committee of Five Member
+            {isPresident ? '★ Continental Congress President' : '★ Committee of Five Member'}
           </div>
         )}
       </div>
@@ -174,25 +285,46 @@ const DelegatePanel: React.FC = () => {
         {(() => {
           // Check if current location has a postal rider available
           const currentLocationHasRider = colonies.some(c => c.name === currentColony && c.postalRiders > 0)
-          
+
           // Get the delegate's colony data
           const targetColony = colonies.find(c => c.name === delegate.colony)
-          const hasSufficientSubsidy = targetColony && targetColony.postalSubsidies >= 2
-          
-          const isButtonEnabled = currentLocationHasRider && hasSufficientSubsidy
-          
+          // Mail costs $1 per travel day. A bad-luck event can add one extra day, but only for
+          // trips longer than a single day (one-day mail rides never roll an event).
+          const mailTravelDays = getTravelTime(currentColony, delegate.colony)
+          const maxMailCost = mailTravelDays + (mailTravelDays > 1 ? 1 : 0)
+          const hasSufficientSubsidy = targetColony && targetColony.postalSubsidies >= maxMailCost
+
+          const daysRemaining = getDaysUntilDeadline()
+          const canArriveByDeadline = mailTravelDays <= daysRemaining
+
+          const isButtonEnabled = !isCommitteeOfFive && currentLocationHasRider && hasSufficientSubsidy && canArriveByDeadline
+          const mailTitle = isCommitteeOfFive
+            ? (isPresident ? 'The Continental Congress President cannot be contacted by correspondence.' : 'Committee of Five members cannot be contacted by correspondence.')
+            : !canArriveByDeadline
+            ? `Cannot mail: the letter would arrive after July 2, 1776 (${mailTravelDays} day ride, ${daysRemaining} days left)`
+            : 'Send a letter by Postal Rider'
+
           return (
             <button
               onClick={async () => {
-                const result = sendCorrespondence(delegate.id, currentColony)
+                const result = sendCorrespondence(delegate.id, delegate.colony)
                 if (!result.success) {
-                  alert(result.message || "Cannot send correspondence.")
+                  showActionPopup("Letter not sent", result.message || "Cannot send correspondence.", 'error')
                 } else {
-                  alert(`✓ Letter sent to ${delegate.name}!\n`)  
-                  alert(`Cost: $${result.cost}\n`)
-                  alert(`Estimated delivery time: ${result.daysTravel} day(s)`)
+                  const sign = (result.supportChange ?? 0) >= 0 ? '+' : ''
+                  const supportIcon = (result.supportChange ?? 0) > 0 ? ' ✅' : ((result.supportChange ?? 0) < 0 ? ' ⚠️' : '')
+                  const mailEvent = result.eventMessage?.trim()
+                    ? result.eventMessage.split('\n').filter(l => l.trim()).join('\n') + '\n\n'
+                    : ''
+                  showActionPopup(`Letter sent to ${delegate.name}`, `✓ Letter sent to ${delegate.name}!\n` + mailEvent + (mailEvent ? '' : '\n') +
+                        `Support for Independence: ${sign}${result.supportChange ?? 0}%${supportIcon}\n\n` + 
+                        `Final Cost: $${result.cost}\n` + 
+                        `Estimated delivery time: ${result.daysTravel} day(s)`, 'success')
                 }
               }}
+              disabled={isCommitteeOfFive}
+              title={mailTitle}
+              aria-label={mailTitle}
               style={{
                 padding: '15px',
                 background: isButtonEnabled ? '#2E5A27' : '#ccc',
@@ -208,31 +340,50 @@ const DelegatePanel: React.FC = () => {
             >
               📧 Mail Correspondence
               <div style={{ fontSize: '10px', fontWeight: 'normal', opacity: 0.9, marginTop: '5px' }}>
-                • Target colony pays postage ({delegate.colony}'s subsidies) • Requires rider at current location
+                • Target colony pays postage ({delegate.colony}'s subsidies) • Requires rider at current location • Required Ride Time: {mailTravelDays} Day{mailTravelDays === 1 ? '' : 's'}
               </div>
             </button>
           )
         })()}
-        
+
         {/* Meet Privately Button */}
         <button
+          disabled={meetBlocked}
+          title={meetTitle}
+          aria-label={meetTitle}
           onClick={async () => {
             const result = meetPrivately(delegate.id)
             if (!result.success) {
-              alert(`Insufficient personal funds! You need $${result.cost || 3} to meet privately.`)
+              showActionPopup('Meeting not possible', result.message || `Insufficient personal funds! You need $${result.cost || 3} to meet privately.`, 'error')
             } else {
-              alert(`✓ Met with ${delegate.name} successfully!\n`)                              
-              alert(`Cost: $${result.cost}`)
-              alert(`Travel time: ${result.daysTravel} day(s)`)
+              let message = `✓ Met with ${delegate.name} successfully!\n`
+              if (result.eventMessage && result.eventMessage.trim() !== "") {
+                // Split the message into lines for proper display
+                const lines = result.eventMessage.split('\n')
+                lines.forEach((line) => {
+                  if (line.trim()) {
+                    message += `${line}\n`
+                  }
+                })
+                message += `\n`
+              } else {
+                message += `Travel completed\n\n`
+              }
+              const sign = (result.supportChange ?? 0) >= 0 ? '+' : ''
+              const supportIcon = (result.supportChange ?? 0) > 0 ? ' ✅' : ((result.supportChange ?? 0) < 0 ? ' ⚠️' : '')
+              message += `Support for Independence: ${sign}${result.supportChange ?? 0}%${supportIcon}\n\n`
+              message += `Final Cost: $${result.cost}\n`
+              message += `Final Travel Time: ${result.daysTravel} day(s)`
+              showActionPopup(`Met with ${delegate.name}`, message, 'success')
             }
           }}
           style={{
             padding: '15px',
-            background: resources.personalFunds >= 3 ? '#D4AF37' : '#ccc',
-            color: resources.personalFunds >= 3 ? '#2C1B18' : '#666',
+            background: meetEnabled ? '#D4AF37' : '#ccc',
+            color: meetEnabled ? '#2C1B18' : '#666',
             border: 'none',
             borderRadius: '8px',
-            cursor: resources.personalFunds >= 3 ? 'pointer' : 'not-allowed',
+            cursor: meetEnabled ? 'pointer' : 'not-allowed',
             fontWeight: 'bold',
             fontSize: '14px',
             textAlign: 'left',
@@ -241,9 +392,10 @@ const DelegatePanel: React.FC = () => {
         >
           👔 Meet in Private
           <div style={{ fontSize: '10px', fontWeight: 'normal', opacity: 0.9, marginTop: '5px' }}>
-            • Deducts from Committee of Five Funds ($3/day) • Updates current location
+            • Deducts from Committee of Five Funds ($3/day) • Required Ride Time: {meetingTravelDays} Day{meetingTravelDays === 1 ? '' : 's'} • Updates current location
           </div>
         </button>
+      </div>
       </div>
     </div>
   )

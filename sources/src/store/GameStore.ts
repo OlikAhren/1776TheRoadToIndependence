@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { GameState, Delegate, Colony } from '../types/game'
+import type { GameState, Delegate, Colony, Difficulty } from '../types/game'
 import delegatesData from '../data/delegates.json'
 
 // Convert JSON data to game format
@@ -11,8 +11,13 @@ const initialDelegates: Delegate[] = delegatesData.delegates.map(d => ({
   supportLevel: d.supportLevel,
   profile: d.profile,
   overview: d.overview,
-  committeeOfFive: d.committeeOfFive || false
+  committeeOfFive: d.committeeOfFive || false,
+  continentalCongressPresident: d.continentalCongressPresident || false
 }))
+
+// Shared predicate: Committee of Five members and the Continental Congress President
+export const isProtectedDelegate = (d: { committeeOfFive?: boolean; continentalCongressPresident?: boolean }) =>
+  !!(d.committeeOfFive || d.continentalCongressPresident)
 
 // Create colonies with proper coordinates for map shape
 const createColoniesMap = (): Colony[] => {
@@ -92,6 +97,35 @@ const createColoniesMap = (): Colony[] => {
 
 const initialColonies = createColoniesMap()
 
+// The colony shown in the delegate panel before the player picks one from the map.
+export const DEFAULT_COLONY_NAME = 'Pennsylvania'
+export const DEFAULT_COLONY_ID = initialColonies.find(c => c.name === DEFAULT_COLONY_NAME)?.id ?? null
+
+export const DIFFICULTY_ORDER: Difficulty[] = ['easy', 'medium', 'hard', 'extreme']
+
+export const DIFFICULTY_SETTINGS: Record<Difficulty, { label: string; tier: string; requiredGreenColonies: number }> = {
+  easy: { label: 'Common Sense', tier: 'Easy', requiredGreenColonies: 7 },
+  medium: { label: "Don't Tread on Me", tier: 'Medium', requiredGreenColonies: 9 },
+  hard: { label: 'The British are Coming!', tier: 'Hard', requiredGreenColonies: 12 },
+  extreme: { label: 'Join or Die!', tier: 'Extreme!', requiredGreenColonies: 13 }
+}
+
+export const VICTORY_REWARDS: Record<Difficulty, number> = { easy: 50, medium: 75, hard: 100, extreme: 150 }
+
+export const DEBATE_EXTRA_DAYS = 2
+export const DEBATE_COST_PER_DELEGATE = 1
+export const DEBATE_GOOD_LUCK_TAVERN = 'Local Tavern provides Free Food for the Delegates'
+export const DEBATE_GOOD_LUCK_FASTER = 'Event preparation goes faster than expected'
+export const DEBATE_BAD_LUCK_LONGER = 'A longer than expected political debate breaks out'
+export const DEBATE_BAD_LUCK_WEATHER = 'Bad weather delays the debate'
+
+export const FAILURE_DEADLINE_LABEL = 'July 2, 1776'
+
+const parseGameDate = (dateStr: string): Date | null => {
+  const d = new Date(dateStr)
+  return isNaN(d.getTime()) ? null : d
+}
+
 const defaultResources = {
   personalFunds: 100, // Committee of Five personal funds (separate from colony postal subsidies)
   maxPersonalFunds: 100
@@ -105,20 +139,71 @@ const defaultGameState: GameState = {
   colonies: initialColonies,
   travelEvents: [],
   gameMode: 'historical',
-  selectedColonyId: null,
-  selectedDelegateId: null
+  selectedColonyId: DEFAULT_COLONY_ID,
+  selectedDelegateId: null,
+  difficulty: 'easy',
+  gameStatus: 'playing',
+  victoryReward: 0,
+  colonySelectionCount: 0,
+  debateResult: null,
+  actionPopup: null
 }
+
+const MAIL_BAD_LUCK_EVENTS = [
+  "Postal Rider's horse throws a shoe. Found a blacksmith.",
+  "Heavy rain slows the Postal Rider's travel.",
+  "Postal Rider spotted a British Patrol. Required detour.",
+  "Postal Rider's horse becomes ill and needs rest.",
+  "Food Spoilage. Postal Rider must restock supplies.",
+  "Local gives Postal Rider incorrect directions.",
+  "Postal Rider's saddle breaks and you must repair.",
+  "The Postal Rider's river ferry is out of service.",
+  "A thief steals some of the Postal Rider's supplies.",
+  "Printing Press Delayed. Documents aren't prepared for Postal Rider.",
+  "Postal Rider exhausted from Traveling."
+]
+
+const MAIL_GOOD_LUCK_EVENTS = [
+  "A Patriot offers the Postal Rider a fresh horse.",
+  "Beautiful weather makes traveling easy for the Postal Rider.",
+  "A local shows the Postal Rider a shortcut.",
+  "A Patriot offers the Postal Rider Free Lodging.",
+  "A friendly ferry captain gives the Postal Rider a free ride across the river.",
+  "A group of Patriot militia members escorts the Postal Rider safely along the road."
+]
+
+const MEETING_BAD_LUCK_EVENTS = [
+  "Misplaced Documents. Return to find them.",
+  "Delegate Is Unavailable. Return the next day.",
+  "Political debate takes longer than expected",
+  "You feel ill. Return the following day."
+]
+
+const MEETING_GOOD_LUCK_EVENTS = [
+  "A Patriot offers you Free Lodging.",
+  "A merchant donates money to support the Patriot cause.",
+  "The local inn provides you and the delegate with free meals."
+]
 
 interface GameActions {
   selectColony: (colonyId: string) => void
   setSelectedDelegateId: (delegateId: string | null) => void
-  sendCorrespondence: (delegateId: string, targetColony: string) => { success: boolean; cost: number; daysTravel: number }
-  meetPrivately: (delegateId: string) => { success: boolean; cost: number; daysTravel: number }
+  sendCorrespondence: (delegateId: string, targetColony: string) => { success: boolean; cost: number; daysTravel: number; message?: string; eventMessage?: string | null; supportChange?: number }
+  meetPrivately: (delegateId: string) => { success: boolean; cost: number; daysTravel: number; message?: string; eventMessage?: string | null; supportChange?: number }
+  organizePublicDebate: (targetColonyName: string) => { success: boolean; cost: number; daysTravel: number; message?: string; eventMessage?: string | null }
+  dismissDebateResult: () => void
+  showActionPopup: (title: string, message: string, tone?: 'success' | 'error') => void
+  dismissActionPopup: () => void
   setGameMode: (mode: 'historical'|'sandbox'|'educational') => void
   loadDelegateData: () => void
+  resetGame: () => void
+  setDifficulty: (difficulty: Difficulty) => void
+  getGreenColonyCount: () => number
+  checkEndConditions: () => void
   advanceDateByDays: (days: number) => void
   getDelegateForColony: (colonyName: string) => Delegate[]
   getTravelTime: (fromColony: string, toColony: string) => number
+  getDaysUntilDeadline: () => number
   triggerRandomTravelEvent: () => void
 }
 
@@ -127,21 +212,104 @@ export const useGameStore = create<GameState & GameActions>()(
     (set, get) => ({
       ...defaultGameState,
       
-      selectColony: (colonyId) => set({ selectedColonyId: colonyId }),
+      selectColony: (colonyId) => set(state => ({
+        selectedColonyId: colonyId,
+        // Incremented on every map click (even when the same colony is clicked again) so the
+        // delegate panel can drop an open delegate detail and show the clicked colony's list.
+        colonySelectionCount: state.colonySelectionCount + 1
+      })),
       
       setSelectedDelegateId: (delegateId) => set({ selectedDelegateId: delegateId }),
+
+      resetGame: () => {
+        set({
+          currentDate: defaultGameState.currentDate,
+          currentColony: defaultGameState.currentColony,
+          resources: { ...defaultResources },
+          delegates: initialDelegates.map(d => ({ ...d })),
+          colonies: createColoniesMap(),
+          travelEvents: [],
+          gameMode: defaultGameState.gameMode,
+          selectedColonyId: DEFAULT_COLONY_ID,
+          selectedDelegateId: null,
+          gameStatus: 'playing',
+          victoryReward: 0,
+          colonySelectionCount: 0,
+          debateResult: null,
+          actionPopup: null
+          // difficulty intentionally kept so the player can retry the same setting
+        })
+        // Clear the persisted save (after set, which re-writes it) so no stale save is rehydrated
+        try {
+          useGameStore.persist.clearStorage()
+        } catch {
+          if (typeof window !== 'undefined') {
+            window.localStorage.removeItem('declaration1776-save')
+          }
+        }
+      },
       
+      setDifficulty: (difficulty) => {
+        set({ difficulty })
+        get().checkEndConditions()
+      },
+
+      getGreenColonyCount: () => {
+        const { delegates, colonies } = get()
+        return colonies.filter(colony => {
+          const cd = delegates.filter(d => d.colony === colony.name)
+          if (cd.length === 0) return false
+          const supporters = cd.filter(d => d.supportLevel >= 100).length
+          return Math.round((supporters / cd.length) * 100) >= 51
+        }).length
+      },
+
+      checkEndConditions: () => {
+        const { currentDate, difficulty, gameStatus, resources } = get()
+        const required = DIFFICULTY_SETTINGS[difficulty].requiredGreenColonies
+        const now = parseGameDate(currentDate)
+        const deadline = new Date('July 2, 1776')
+        let next: 'playing' | 'failed' | 'victory'
+        if (get().getGreenColonyCount() >= required) next = 'victory'
+        else if (!!now && now.getTime() >= deadline.getTime()) next = 'failed'
+        else next = 'playing'
+        if (next === gameStatus) return
+        if (next === 'victory') {
+          // Reward awarded exactly once, on the transition into victory
+          const bonus = VICTORY_REWARDS[difficulty]
+          set({
+            gameStatus: 'victory',
+            victoryReward: bonus,
+            resources: {
+              ...resources,
+              personalFunds: resources.personalFunds + bonus,
+              maxPersonalFunds: resources.maxPersonalFunds + bonus
+            }
+          })
+        } else {
+          set({ gameStatus: next })
+        }
+      },
+
       loadDelegateData: () => {
         // Already loaded at startup via delegatesData import
         console.log('Delegate data loaded successfully')
       },
       
       sendCorrespondence: (delegateId, targetColony) => {
+        if (get().gameStatus !== 'playing') {
+          return { success: false, cost: 0, daysTravel: 0, message: get().gameStatus === 'victory'
+            ? 'Victory! The colonies have declared independence — restart the game to play again.'
+            : 'The colonies failed to unite by July 2 — restart the game to play again.' }
+        }
         const { delegates, colonies, currentColony } = get()
         const delegate = delegates.find(d => d.id === delegateId)
         
         if (!delegate) {
           return { success: false, cost: 0, daysTravel: 0 }
+        }
+        if (isProtectedDelegate(delegate)) {
+          return { success: false, cost: 0, daysTravel: 0, message: delegate.continentalCongressPresident ? 'The Continental Congress President cannot be contacted by correspondence.' : 'Committee of Five members cannot be contacted by correspondence.' }
         }
         
         // Check if there's a rider available in current colony
@@ -150,51 +318,44 @@ export const useGameStore = create<GameState & GameActions>()(
           return { success: false, cost: 0, daysTravel: 0, message: "No postal riders available in your current location!" }
         }
         
-        const travelDays = get().getTravelTime(delegate.colony, targetColony)
-        const baseCost = travelDays * 1 // $1 per day of travel
+        const travelDays = get().getTravelTime(currentColony, targetColony)
+        // Mail rule: the letter must be able to arrive (minimum ride time) by the July 2 deadline.
+        const daysRemaining = get().getDaysUntilDeadline()
+        if (travelDays > daysRemaining) {
+          return { success: false, cost: 0, daysTravel: 0, message: `The letter cannot arrive before ${FAILURE_DEADLINE_LABEL} — the ride takes ${travelDays} day(s) but only ${daysRemaining} day(s) remain.` }
+        }
+        let finalTravelDays = travelDays
+        let eventMessage: string | null = null
+        const originalDays = travelDays
+        let costChange = 0
         
-        // Apply or check for random events
-        let finalCost = baseCost
-        let extraDelay = 0
-        let eventApplied = false
-        const eventRoll = Math.random()
-        
-        // 40% chance for any event (positive OR negative)
-        if (eventRoll < 0.4) {
-          const eventTypeRoll = Math.random()
-          
-          if (eventTypeRoll < 0.5) {
-            // NEGATIVE EVENT (20% overall)
-            const negatives = [
-              { name: "British Troops Intercept Courier", costMod: 15, delayMod: 1 },
-              { name: "Bad Weather Delays Mail", costMod: 0, delayMod: 3 },
-              { name: "Royal Navy Patrol Detected", costMod: 8, delayMod: 1 },
-              { name: "Loyalist Road Blockage", costMod: 0, delayMod: 2 },
-              { name: "Supply Train Ambushed", costMod: 12, delayMod: 1 }
-            ]
-            const selectedEvent = negatives[Math.floor(Math.random() * negatives.length)]
-            finalCost += selectedEvent.costMod
-            extraDelay = selectedEvent.delayMod
-            eventApplied = true
-            
-            console.log(`⚠️ EVENT: ${selectedEvent.name} - Additional cost: $${selectedEvent.costMod}, Delay: +${selectedEvent.delayMod} day(s)`)
-          } else {
-            // POSITIVE EVENT (20% overall)
-            const positives = [
-              { name: "Perfect Travel Weather", costMod: -5, delayMod: -1 },
-              { name: "British Ship Defeated by Privateers", costMod: 0, delayMod: -1 },
-              { name: "Colonial Militia Escort Provided", costMod: -3, delayMod: 0 },
-              { name: "Favorable River Currents", costMod: 0, delayMod: -1 },
-              { name: "Postmaster Fast Track Delivery", costMod: -2, delayMod: -1 }
-            ]
-            const selectedEvent = positives[Math.floor(Math.random() * positives.length)]
-            finalCost = Math.max(0, finalCost + selectedEvent.costMod)
-            extraDelay = selectedEvent.delayMod
-            eventApplied = true
-            
-            console.log(`✓ EVENT: ${selectedEvent.name} - Savings: $${Math.abs(selectedEvent.costMod)}, Time Saved: ${Math.abs(extraDelay)} day(s)`)
+        // 25% bad luck, 25% good luck, 50% neither
+        // One-day mail rides (e.g. same-state correspondence) get no event roll:
+        // travel cannot drop below 1 day, so a good-luck event could never save anything
+        // and a bad-luck event would be the only meaningful outcome.
+        if (travelDays > 1) {
+          const eventRoll = Math.random()
+          if (eventRoll < 0.25) {
+            const selectedEvent = MAIL_BAD_LUCK_EVENTS[Math.floor(Math.random() * MAIL_BAD_LUCK_EVENTS.length)]
+            finalTravelDays += 1
+            costChange = 1 // +$1 for mail ($1/day)
+            eventMessage = `\u26A0\uFE0F Bad Luck: ${selectedEvent}\n⚠️ +1 day travel time (+$${costChange} in costs)`
+          } else if (eventRoll < 0.5) {
+            const selectedEvent = MAIL_GOOD_LUCK_EVENTS[Math.floor(Math.random() * MAIL_GOOD_LUCK_EVENTS.length)]
+            const savedDays = Math.min(1, originalDays - 1) // Don't go below 1 day
+            finalTravelDays = Math.max(1, travelDays - 1) // Don't go below 1 day
+            costChange = -(savedDays * 1) // -$1/day savings for mail
+            eventMessage = `\u2705 Good Luck: ${selectedEvent}\n✅ ${savedDays} day travel time saved (-$${Math.abs(costChange)} in costs)`
           }
         }
+        
+        const finalCost = finalTravelDays * 1 // $1 per day of travel
+        
+        // Calculate random support change for letter recipient (-1 to +5)
+        const supportChange = Math.floor(Math.random() * 7) - 1 // Random number from -1 to 5
+        const updatedDelegates = delegates.map(d => 
+          d.id === delegateId ? { ...d, supportLevel: Math.min(100, Math.max(1, d.supportLevel + supportChange)) } : d
+        )
         
         // Check if target colony has enough postal subsidies
         const targetColonyData = colonies.find(c => c.name === targetColony)
@@ -227,48 +388,104 @@ export const useGameStore = create<GameState & GameActions>()(
         
         set({
           colonies: newColonies,
+          delegates: updatedDelegates,
           selectedDelegateId: null
         })
+        get().checkEndConditions()
         
         return {
           success: true,
           cost: finalCost,
-          daysTravel: travelDays + extraDelay,
-          eventApplied: eventApplied,
-          message: eventApplied ? (extraDelay > 0 ? `Routed around British forces (+${extraDelay} day)` : `Saved time with favorable conditions (-${Math.abs(extraDelay)} day)`) : null
+          daysTravel: finalTravelDays,
+          eventMessage,
+          supportChange: supportChange
         }
       },
       
       meetPrivately: (delegateId) => {
+        if (get().gameStatus !== 'playing') {
+          return { success: false, cost: 0, daysTravel: 0, message: get().gameStatus === 'victory'
+            ? 'Victory! The colonies have declared independence — restart the game to play again.'
+            : 'The colonies failed to unite by July 2 — restart the game to play again.' }
+        }
         const { delegates, resources, currentDate, colonies, currentColony } = get()
         const delegate = delegates.find(d => d.id === delegateId)
         
         if (!delegate) {
           return { success: false, cost: 0, daysTravel: 0 }
         }
+        if (isProtectedDelegate(delegate)) {
+          return { success: false, cost: 0, daysTravel: 0, message: delegate.continentalCongressPresident ? 'The Continental Congress President cannot be met in private.' : 'Committee of Five members cannot be met in private.' }
+        }
         
         // Meeting requires traveling to delegate's colony
         const travelDays = get().getTravelTime(currentColony, delegate.colony)
-        const baseCost = travelDays * 3 // $3 per day for private meetings
+        // Same deadline rule as mail: the meeting must be able to happen by July 2, 1776.
+        const daysRemaining = get().getDaysUntilDeadline()
+        if (travelDays > daysRemaining) {
+          return { success: false, cost: 0, daysTravel: 0, message: `The meeting cannot take place before ${FAILURE_DEADLINE_LABEL} — the ride takes ${travelDays} day(s) but only ${daysRemaining} day(s) remain.` }
+        }
+        let finalTravelDays = travelDays
+        let eventMessage: string | null = null
+        
+        // Track changes from original values
+        const originalDays = travelDays
+        let costChange = 0
+        
+        // 25% bad luck, 25% good luck, 50% neither
+        const eventRoll = Math.random()
+        if (eventRoll < 0.25) {
+          // BAD LUCK EVENT (25% chance)
+                    const selectedEvent = MEETING_BAD_LUCK_EVENTS[Math.floor(Math.random() * MEETING_BAD_LUCK_EVENTS.length)]
+          finalTravelDays += 1
+          costChange = 3 // +$3 for meetPrivately ($3/day)
+          eventMessage = `\u26A0\uFE0F Bad Luck: ${selectedEvent}\n⚠️ +1 day travel time (+$${costChange} in costs)`
+          console.log(eventMessage)
+        } else if (eventRoll < 0.5) {
+          // GOOD LUCK EVENT (25% chance)
+                    const selectedEvent = MEETING_GOOD_LUCK_EVENTS[Math.floor(Math.random() * MEETING_GOOD_LUCK_EVENTS.length)]
+          const savedDays = Math.min(1, originalDays - 1) // Don't go below 1 day
+          finalTravelDays = Math.max(1, travelDays - 1) // Don't go below 1 day
+          costChange = -(savedDays * 3) // -$3/day savings for meetPrivately
+          eventMessage = `\u2705 Good Luck: ${selectedEvent}\n✅ ${savedDays} day travel time saved (-$${Math.abs(costChange)} in costs)`
+          console.log(eventMessage)
+        } else {
+          // UNEVENTFUL TRIP (50% chance)
+          eventMessage = null
+        }
+        
+        // Calculate final cost based on actual travel days
+        const finalCost = finalTravelDays * 3 // $3 per day for private meetings
         
         // Check if personal funds are sufficient
-        if (resources.personalFunds < baseCost) {
+        if (resources.personalFunds < finalCost) {
           return { success: false, cost: 0, daysTravel: 0, message: "Insufficient personal funds!" }
         }
         
+        // Calculate random support change (-5 to +20)
+        const supportChange = Math.floor(Math.random() * 26) - 5 // Random number from -5 to 20
+        const newSupportLevel = Math.min(100, Math.max(1, delegate.supportLevel + supportChange))
+        
         // Deduct costs from PERSONAL FUNDS (not from any colony's postal subsidies)
-        const newPersonalFunds = resources.personalFunds - baseCost
+        const newPersonalFunds = resources.personalFunds - finalCost
+        
+        // Update delegate's support level
+        const updatedDelegates = delegates.map(d => 
+          d.id === delegateId ? { ...d, supportLevel: newSupportLevel } : d
+        )
+        
         set({
           resources: {
             ...resources,
             personalFunds: newPersonalFunds
           },
+          delegates: updatedDelegates,
           selectedDelegateId: null,
           currentColony: delegate.colony, // UPDATE CURRENT LOCATION
           currentDate: (() => {
             const today = new Date(currentDate)
             const arrivalDate = new Date(today)
-            arrivalDate.setDate(arrivalDate.getDate() + travelDays)
+            arrivalDate.setDate(arrivalDate.getDate() + finalTravelDays)
             return arrivalDate.toLocaleDateString('en-US', { 
               year: 'numeric', 
               month: 'long', 
@@ -277,14 +494,97 @@ export const useGameStore = create<GameState & GameActions>()(
           })(),
           colonies: colonies // Colonies remain UNCHANGED (no subsidy or rider changes)
         })
+        get().checkEndConditions()
         
         return {
           success: true,
-          cost: baseCost,
-          daysTravel: travelDays
+          cost: finalCost,
+          daysTravel: finalTravelDays,
+          eventMessage: eventMessage,
+          supportChange: supportChange
         }
       },
       
+      organizePublicDebate: (targetColonyName) => {
+        if (get().gameStatus !== 'playing') {
+          return { success: false, cost: 0, daysTravel: 0, message: get().gameStatus === 'victory'
+            ? 'Victory! The colonies have declared independence — restart the game to play again.'
+            : 'The colonies failed to unite by July 2 — restart the game to play again.' }
+        }
+        const { delegates, resources, currentDate, currentColony } = get()
+        const targetDelegates = delegates.filter(d => d.colony === targetColonyName)
+        if (targetDelegates.length === 0) {
+          return { success: false, cost: 0, daysTravel: 0, message: 'There are no delegates in that state to debate.' }
+        }
+        const count = targetDelegates.length
+        const rideDays = get().getTravelTime(currentColony, targetColonyName)
+        const baseDays = rideDays + DEBATE_EXTRA_DAYS
+        const daysRemaining = get().getDaysUntilDeadline()
+        if (baseDays > daysRemaining) {
+          return { success: false, cost: 0, daysTravel: 0, message: `The debate cannot be completed before ${FAILURE_DEADLINE_LABEL} — it takes ${baseDays} day(s) but only ${daysRemaining} day(s) remain.` }
+        }
+        const baseCost = count * DEBATE_COST_PER_DELEGATE
+        let finalDays = baseDays
+        let finalCost = baseCost
+        let eventMessage: string | null = null
+        const roll = Math.random()
+        if (roll < 0.25) {
+          // GOOD LUCK
+          if (Math.random() < 0.5) {
+            finalCost = 0
+            eventMessage = `\u2705 Good Luck: ${DEBATE_GOOD_LUCK_TAVERN}\n\u2705 The $${baseCost} cost is refunded`
+          } else {
+            finalDays = baseDays - 1
+            eventMessage = `\u2705 Good Luck: ${DEBATE_GOOD_LUCK_FASTER}\n\u2705 1 day saved`
+          }
+        } else if (roll < 0.5) {
+          // BAD LUCK
+          const text = Math.random() < 0.5 ? DEBATE_BAD_LUCK_LONGER : DEBATE_BAD_LUCK_WEATHER
+          finalDays = baseDays + 1
+          finalCost = baseCost + count * DEBATE_COST_PER_DELEGATE
+          eventMessage = `\u26A0\uFE0F Bad Luck: ${text}\n\u26A0\uFE0F +1 day and +$${count * DEBATE_COST_PER_DELEGATE} in costs`
+        }
+        if (resources.personalFunds < finalCost) {
+          return { success: false, cost: 0, daysTravel: 0, message: 'Insufficient personal funds!' }
+        }
+        const changes = new Map<string, { change: number; newSupport: number }>()
+        const rollDelegates = targetDelegates.filter(d => !isProtectedDelegate(d))
+        const excludedProtectedMembers = targetDelegates.filter(d => isProtectedDelegate(d)).map(d => d.name)
+        rollDelegates.forEach(d => {
+          const roll2 = Math.floor(Math.random() * 26) - 5 // -5..+20, same as meetPrivately
+          const newSupport = Math.min(100, Math.max(1, d.supportLevel + roll2))
+          changes.set(d.id, { change: newSupport - d.supportLevel, newSupport })
+        })
+        const arrival = new Date(currentDate)
+        arrival.setDate(arrival.getDate() + finalDays)
+        set({
+          resources: { ...resources, personalFunds: resources.personalFunds - finalCost },
+          delegates: delegates.map(d => {
+            const c = changes.get(d.id)
+            return c ? { ...d, supportLevel: c.newSupport } : d
+          }),
+          selectedDelegateId: null,
+          currentColony: targetColonyName,
+          currentDate: arrival.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+          debateResult: {
+            colonyName: targetColonyName,
+            eventMessage,
+            cost: finalCost,
+            daysTravel: finalDays,
+            delegateResults: rollDelegates.map(d => ({ name: d.name, change: changes.get(d.id)!.change, newSupport: changes.get(d.id)!.newSupport })),
+            excludedProtectedMembers
+          }
+        })
+        get().checkEndConditions()
+        return { success: true, cost: finalCost, daysTravel: finalDays, eventMessage }
+      },
+
+      dismissDebateResult: () => set({ debateResult: null }),
+
+      showActionPopup: (title, message, tone = 'success') => set({ actionPopup: { title, message, tone } }),
+
+      dismissActionPopup: () => set({ actionPopup: null }),
+
       setGameMode: (mode) => set({ gameMode: mode }),
       
       getDelegateForColony: (colonyName) => {
@@ -298,6 +598,13 @@ export const useGameStore = create<GameState & GameActions>()(
         return travelTimes?.[toColony] || 7 // Default 7 days if colony not found
       },
       
+      getDaysUntilDeadline: (): number => {
+        const now = parseGameDate(get().currentDate)
+        const deadline = parseGameDate(FAILURE_DEADLINE_LABEL)
+        if (!now || !deadline) return 0
+        return Math.floor((deadline.getTime() - now.getTime()) / 86400000)
+      },
+
       advanceDateByDays: (days) => {
         set((state) => {
           const today = new Date(state.currentDate)
@@ -312,6 +619,7 @@ export const useGameStore = create<GameState & GameActions>()(
             })
           }
         })
+        get().checkEndConditions()
       },
       
       triggerRandomTravelEvent: () => {
@@ -342,7 +650,19 @@ export const useGameStore = create<GameState & GameActions>()(
     }),
     {
       name: 'declaration1776-save',
-      version: 3,
+      version: 5,
+      migrate: (persisted: unknown) => {
+        const p = (persisted ?? {}) as Record<string, any>
+        if (Array.isArray(p.delegates)) {
+          p.delegates = p.delegates.map((d: any) => {
+            if (!d) return d
+            let n = d
+            if (n.id === 'ma_john_hancock') n = { ...n, committeeOfFive: false, continentalCongressPresident: true }
+            return isProtectedDelegate(n) ? { ...n, supportLevel: 100 } : n
+          })
+        }
+        return p as any
+      },
       partialize: (state) => ({
         currentDate: state.currentDate,
         currentColony: state.currentColony,
@@ -351,7 +671,10 @@ export const useGameStore = create<GameState & GameActions>()(
         colonies: state.colonies,
         gameMode: state.gameMode,
         selectedColonyId: state.selectedColonyId,
-        selectedDelegateId: state.selectedDelegateId
+        selectedDelegateId: state.selectedDelegateId,
+        difficulty: state.difficulty,
+        gameStatus: state.gameStatus,
+        victoryReward: state.victoryReward
       })
     }
   )

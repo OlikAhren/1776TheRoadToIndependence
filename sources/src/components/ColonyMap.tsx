@@ -2,25 +2,44 @@ import React, { useState } from 'react'
 import { useGameStore } from '../store/GameStore'
 import type { Colony } from '../types/game'
 
+// Single source of truth for the map panel height (the delegate panel matches it).
+export const COLONY_MAP_HEIGHT = 1000
+
 const ColonyMap: React.FC = () => {
   const { colonies, selectedColonyId, selectColony, delegates } = useGameStore()
   const [hoveredColony, setHoveredColony] = useState<string | null>(null)
   
-  // Calculate support level for each colony based on LOWEST delegate
-  const getColonySupportLevel = (colonyName: string): number => {
-    if (!delegates || delegates.length === 0) return 50
+  // Calculate colony voting status (fraction of delegates at 100% support)
+  const getColonyVotingStatus = (colonyName: string): { percentage: number; status: 'red' | 'orange' | 'green'; hundredPercentDelegates: number; totalDelegates: number } => {
+    if (!delegates || delegates.length === 0) return { percentage: 0, status: 'red', hundredPercentDelegates: 0, totalDelegates: 0 }
     const colonyDelegates = delegates.filter(d => d.colony === colonyName)
-    if (colonyDelegates.length === 0) return 50
-    return Math.min(...colonyDelegates.map(d => d.supportLevel))
+    if (colonyDelegates.length === 0) return { percentage: 0, status: 'red', hundredPercentDelegates: 0, totalDelegates: 0 }
+    
+    // Count delegates with 100% support
+    const hundredPercentDelegates = colonyDelegates.filter(d => d.supportLevel >= 100).length
+    const totalDelegates = colonyDelegates.length
+    const percentage = Math.round((hundredPercentDelegates / totalDelegates) * 100)
+    
+    // Determine status based on percentage
+    let status: 'red' | 'orange' | 'green' = 'red'
+    if (percentage >= 51) {
+      status = 'green'
+    } else if (percentage >= 25) {
+      status = 'orange'
+    }
+    
+    return { percentage, status, hundredPercentDelegates, totalDelegates }
   }
   
-  // Get support color based on minimum delegate support
-  const getSupportColor = (supportLevel: number): string => {
-    if (supportLevel >= 80) return '#2E7D32'
-    if (supportLevel >= 65) return '#66BB6A'
-    if (supportLevel >= 50) return '#FFCA28'
-    if (supportLevel >= 35) return '#FF9800'
-    return '#EF5350'
+  // Get colony voting color based on voting status
+  const getColonyVotingColor = (colonyName: string): string => {
+    const { status } = getColonyVotingStatus(colonyName)
+    switch(status) {
+      case 'green': return '#2E7D32'
+      case 'orange': return '#FA8010'
+      case 'red': return '#EF5350'
+      default: return '#EF5350'
+    }
   }
 
   // Sort colonies alphabetically
@@ -30,27 +49,24 @@ const ColonyMap: React.FC = () => {
     <div className="colony-map" style={{ 
       position: 'relative', 
       width: '100%', 
-      height: '1000px',
+      height: `${COLONY_MAP_HEIGHT}px`,
       background: '#FFF8DC',
       borderRadius: '16px',
       overflow: 'hidden',
       border: '3px solid #1A237E',
       boxShadow: '0 8px 32px rgba(0,0,0,0.15)',
       fontFamily: '"Georgia", serif',
-      padding: '30px 20px 40px 20px'
+      padding: '30px 20px 80px 20px'
     }}>
       
       {/* Map Title - centered at top */}
       <div style={{
         textAlign: 'center',
-        marginBottom: '16px'
+        marginBottom: '12px'
       }}>
         <h2 style={{ margin: 0, fontSize: '26px', fontWeight: 'bold', color: '#2C1B18' }}>
           🗺️ The Thirteen Colonies - 1776
         </h2>
-        <p style={{ margin: '6px 0 0 0', fontSize: '13px', color: '#666' }}>
-          Click any colony to view its delegates
-        </p>
       </div>
 
       {/* Grid of colony info boxes - takes up remaining space */}
@@ -64,8 +80,8 @@ const ColonyMap: React.FC = () => {
         {sortedColonies.map((colony: Colony) => {
           const isSelected = selectedColonyId === colony.id
           const isHovered = hoveredColony === colony.id
-          const supportPercent = getColonySupportLevel(colony.name)
-          const bgColor = isSelected ? '#FF6B35' : getSupportColor(supportPercent)
+          const { hundredPercentDelegates, totalDelegates } = getColonyVotingStatus(colony.name)
+          const bgColor = getColonyVotingColor(colony.name)
           
           const mouseEnter = () => setHoveredColony(colony.id)
           const mouseLeave = () => setHoveredColony(null)
@@ -81,11 +97,11 @@ const ColonyMap: React.FC = () => {
                 cursor: 'pointer',
                 background: bgColor,
                 borderRadius: '12px',
-                padding: '14px',
+                padding: '9px',
                 boxShadow: isSelected 
                   ? `0 0 16px ${bgColor}, 0 6px 18px rgba(0,0,0,0.3)`
                   : `0 4px 10px rgba(0,0,0,0.2)`,
-                border: `2px solid ${isSelected ? '#FFA500' : '#2C1B18'}`,
+                border: `2px solid ${isSelected ? '#FFD700' : '#2C1B18'}`,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '8px',
@@ -108,10 +124,10 @@ const ColonyMap: React.FC = () => {
                 </span>
               </div>
               
-              {/* Support level */}
+              {/* Support level - shows fraction of delegates at 100% */}
               <div style={{ flexShrink: 0 }}>
                 <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#2C1B18' }}>
-                  📊 Support: {supportPercent}%
+                  📊 Support: {hundredPercentDelegates}/{totalDelegates}
                 </span>
               </div>
               

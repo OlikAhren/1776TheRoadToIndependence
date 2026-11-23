@@ -57,3 +57,10 @@ assets/cache/
 # Production builds only
 *.tar.gz
 *.zip
+
+# Edit-time backups kept beside the files they replace
+*.bak-*
+
+# Build package (regenerated from sources/dist) and relocated build artifacts
+release/
+sources/_stray-build-artifacts/

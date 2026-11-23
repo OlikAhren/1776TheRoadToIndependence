@@ -6,6 +6,7 @@ export interface Delegate {
   profile: string
   overview: string
   committeeOfFive?: boolean
+  continentalCongressPresident?: boolean
 }
 
 export interface Colony {
@@ -47,6 +48,9 @@ export interface TravelEvent {
   costImpact?: number // Additional cost in dollars
 }
 
+export type Difficulty = 'easy' | 'medium' | 'hard' | 'extreme'
+export type GameStatus = 'playing' | 'failed' | 'victory'
+
 export interface GameState {
   currentDate: string
   currentColony: string
@@ -64,4 +68,20 @@ export interface GameState {
   gameMode: 'historical' | 'sandbox' | 'educational'
   selectedColonyId: string | null
   selectedDelegateId?: string | null
+  difficulty: Difficulty
+  gameStatus: GameStatus
+  victoryReward: number
+  // Increments on every colony click so UI can react to repeat clicks of the same colony.
+  colonySelectionCount: number
+  debateResult: DebateResult | null  // transient popup data, never persisted
+  actionPopup: { title: string; message: string; tone: 'success' | 'error' } | null  // transient popup data, never persisted
+}
+
+export interface DebateResult {
+  colonyName: string
+  eventMessage: string | null
+  cost: number
+  daysTravel: number
+  delegateResults: { name: string; change: number; newSupport: number }[]
+  excludedProtectedMembers?: string[]
 }
