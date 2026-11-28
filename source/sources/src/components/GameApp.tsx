@@ -93,12 +93,15 @@ const GameApp: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontWeight: 'bold' }}>Difficulty Setting</span>
             <span
-              title="Difficulty tier"
-              aria-label={`Difficulty tier: ${DIFFICULTY_SETTINGS[difficulty].tier}`}
+              title="Difficulty tier and the number of colonies you need green"
+              aria-label={`Difficulty tier: ${DIFFICULTY_SETTINGS[difficulty].tier}, needs ${DIFFICULTY_SETTINGS[difficulty].requiredGreenColonies} of 13 colonies green`}
               style={{
                 display: 'inline-block',
-                minWidth: '76px',
+                // Fixed width so the box stays the same size as the setting changes.
+                width: '160px',
+                boxSizing: 'border-box',
                 textAlign: 'center',
+                whiteSpace: 'nowrap',
                 fontWeight: 'bold',
                 color: '#2C1B18',
                 backgroundColor: '#FFF8DC',
@@ -107,7 +110,7 @@ const GameApp: React.FC = () => {
                 padding: '1px 8px'
               }}
             >
-              {DIFFICULTY_SETTINGS[difficulty].tier}
+              {DIFFICULTY_SETTINGS[difficulty].tier} ({DIFFICULTY_SETTINGS[difficulty].requiredGreenColonies}/13)
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
