@@ -98,16 +98,17 @@ const GameApp: React.FC = () => {
               style={{
                 display: 'inline-block',
                 // Fixed width so the box stays the same size as the setting changes.
-                width: '148px',
+                width: '132px',
                 boxSizing: 'border-box',
                 textAlign: 'center',
                 whiteSpace: 'nowrap',
                 fontWeight: 'bold',
+                fontSize: '12px',
                 color: '#2C1B18',
                 backgroundColor: '#FFF8DC',
                 border: '2px solid #2C1B18',
                 borderRadius: '4px',
-                padding: '1px 8px'
+                padding: '1px 6px'
               }}
             >
               {DIFFICULTY_SETTINGS[difficulty].tier} ({DIFFICULTY_SETTINGS[difficulty].requiredGreenColonies}/13)
