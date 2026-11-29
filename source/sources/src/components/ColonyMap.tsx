@@ -13,6 +13,30 @@ const COLONY_DISPLAY_ORDER = [
 // Single source of truth for the map panel height (the delegate panel matches it).
 export const COLONY_MAP_HEIGHT = 880
 
+// The US flag drawn as inline SVG. The 🇺🇸 emoji is two Regional Indicator code points,
+// which only render as a flag on systems with a flag-emoji font (Windows and older Android
+// show the letters "US" instead), so the popup uses a drawn flag instead.
+const AmericanFlag: React.FC<{ size?: number }> = ({ size = 26 }) => {
+  const stripe = 10 / 13
+  const redOffsets = [0, 2, 4, 6, 8, 10, 12].map(i => i * stripe)
+  return (
+    <svg
+      width={size}
+      height={(size * 10) / 19}
+      viewBox="0 0 19 10"
+      role="img"
+      aria-label="United States flag"
+      style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }}
+    >
+      <rect x="0" y="0" width="19" height="10" fill="#FFFFFF" />
+      {redOffsets.map((y, i) => (
+        <rect key={i} x="0" y={y} width="19" height={stripe} fill="#B22234" />
+      ))}
+      <rect x="0" y="0" width="7.6" height="10 * (7 / 13)" fill="#3C3B6E" />
+    </svg>
+  )
+}
+
 const ColonyMap: React.FC = () => {
   const { colonies, selectedColonyId, selectColony, delegates } = useGameStore()
   const [hoveredColony, setHoveredColony] = useState<string | null>(null)
@@ -203,7 +227,10 @@ const ColonyMap: React.FC = () => {
           style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}
         >
           <div style={{ fontFamily: 'Georgia, serif', backgroundColor: '#FFF8E7', color: '#2C1B18', border: '3px solid #2C1B18', borderRadius: '10px', padding: '24px 28px', maxWidth: '760px', width: '92%', maxHeight: '92vh', overflowY: 'auto', textAlign: 'left' }}>
-            <h2 style={{ margin: '0 0 12px 0', textAlign: 'center', fontSize: '21px' }}>🇺🇸 {grandUnionFlag.title}</h2>
+            <h2 style={{ margin: '0 0 12px 0', textAlign: 'center', fontSize: '21px' }}>
+              <AmericanFlag size={26} />
+              {grandUnionFlag.title}
+            </h2>
             <p style={{ fontSize: '13px', lineHeight: 1.5, margin: '0 0 12px 0' }}>{grandUnionFlag.intro}</p>
             {grandUnionFlag.sections.map((section: { heading: string; bullets: string[] }) => (
               <div key={section.heading} style={{ marginBottom: '10px' }}>
