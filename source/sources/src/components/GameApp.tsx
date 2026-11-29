@@ -22,6 +22,7 @@ const GameApp: React.FC = () => {
   const victoryName = useGameStore(state => state.victoryName)
   const victoryRecorded = useGameStore(state => state.victoryRecorded)
   const recordVictory = useGameStore(state => state.recordVictory)
+  const showActionPopup = useGameStore(state => state.showActionPopup)
   const getLedger = useGameStore(state => state.getLedger)
   const [showWins, setShowWins] = React.useState(false)
   const [nameInput, setNameInput] = React.useState('')
@@ -31,7 +32,18 @@ const GameApp: React.FC = () => {
   const ledger = React.useMemo(() => getLedger(), [getLedger, ledgerVersion, showWins, gameStatus, victoryRecorded])
   const handleRecord = () => {
     const r = recordVictory(nameInput)
-    if (r.ok) { setNameError(null); setLedgerVersion(v => v + 1) } else setNameError(r.error ?? 'Could not record victory.')
+    if (r.ok) {
+      setNameError(null)
+      setLedgerVersion(v => v + 1)
+      // Recording is the other half of the either/or: the win is banked, so the run is over.
+      // A fresh game begins at Easy, and the player is told their victory was recorded.
+      resetGame()
+      showActionPopup(
+        'Victory recorded',
+        `Your victory is in the Hall of Fame as ${nameInput.trim()}. A new game has begun at Easy.`,
+        'success'
+      )
+    } else setNameError(r.error ?? 'Could not record victory.')
   }
   const btnStyle: React.CSSProperties = { fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: '#FFFFFF', backgroundColor: '#2C1B18', border: 'none', borderRadius: '6px', padding: '8px 16px', cursor: 'pointer' }
   const renderLedger = () => (
@@ -214,28 +226,25 @@ const GameApp: React.FC = () => {
           <div style={{ fontFamily: 'Georgia, serif', backgroundColor: '#FFF8E7', color: '#2C1B18', border: '3px solid #D4AF37', borderRadius: '10px', padding: '28px', maxWidth: '820px', width: '90%', maxHeight: '85vh', overflowY: 'auto', textAlign: 'center' }}>
             <h2 style={{ margin: '0 0 12px 0', color: '#B8860B' }}>🏆 Victory!</h2>
             <p style={{ fontSize: '16px', lineHeight: 1.5 }}>The Declaration is signed!</p>
-            {nextDifficulty ? (
+            {nextDifficulty && daysLeft > 0 ? (
               <p style={{ fontSize: '14px', lineHeight: 1.5, margin: '8px 0 0 0' }}>
                 Would you like to record this victory in the Hall of Fame, or take on the next level?
                 <br />
                 <span style={{ fontWeight: 'bold' }}>
                   {DIFFICULTY_SETTINGS[nextDifficulty].label} ({DIFFICULTY_SETTINGS[nextDifficulty].tier}, {DIFFICULTY_SETTINGS[nextDifficulty].requiredGreenColonies}/13 colonies green)
                 </span>
-                {daysLeft > 0 ? (
-                  <>
-                    <br />
-                    <span style={{ fontSize: '13px', opacity: 0.85 }}>
-                      You keep your colonies, your funds and your {daysLeft} remaining day{daysLeft === 1 ? '' : 's'} — but this attempt earns no Hall of Fame entry.
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <br />
-                    <span style={{ fontSize: '13px', opacity: 0.85, color: '#B71C1C' }}>
-                      There is no time left before July 2, so there is nothing to carry on into.
-                    </span>
-                  </>
-                )}
+                <br />
+                <span style={{ fontSize: '13px', opacity: 0.85 }}>
+                  Record it and a new game begins at Easy — or keep going with your colonies, your funds and your {daysLeft} remaining day{daysLeft === 1 ? '' : 's'}, for no Hall of Fame entry on this attempt.
+                </span>
+              </p>
+            ) : nextDifficulty ? (
+              <p style={{ fontSize: '14px', lineHeight: 1.5, margin: '8px 0 0 0' }}>
+                Would you like to record this victory in the Hall of Fame?
+                <br />
+                <span style={{ fontSize: '13px', opacity: 0.85, color: '#B71C1C' }}>
+                  There is no time left before July 2, so there is nothing to carry on into.
+                </span>
               </p>
             ) : (
               <p style={{ fontSize: '14px', lineHeight: 1.5, margin: '8px 0 0 0' }}>
@@ -278,14 +287,11 @@ const GameApp: React.FC = () => {
             <h3 style={{ margin: '12px 0 4px 0' }}>Hall of Fame</h3>
             {renderLedger()}
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '16px', flexWrap: 'wrap' }}>
-              {nextDifficulty && (
+              {canContinue && (
                 <button
                   onClick={handleNextLevel}
-                  disabled={!canContinue}
-                  title={canContinue
-                    ? 'Carry this run on at the next difficulty. Your colonies, funds and remaining days carry over, and this attempt is not recorded.'
-                    : 'There is no time left before July 2 to carry on into.'}
-                  style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: canContinue ? '#2C1B18' : '#666', backgroundColor: canContinue ? '#D4AF37' : '#ccc', border: '2px solid #2C1B18', borderRadius: '6px', padding: '8px 16px', cursor: canContinue ? 'pointer' : 'not-allowed' }}
+                  title="Carry this run on at the next difficulty. Your colonies, funds and remaining days carry over, and this attempt is not recorded."
+                  style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: '#2C1B18', backgroundColor: '#D4AF37', border: '2px solid #2C1B18', borderRadius: '6px', padding: '8px 16px', cursor: 'pointer' }}
                 >
                   Continue at {DIFFICULTY_SETTINGS[nextDifficulty].tier} ({DIFFICULTY_SETTINGS[nextDifficulty].requiredGreenColonies}/13)
                 </button>
