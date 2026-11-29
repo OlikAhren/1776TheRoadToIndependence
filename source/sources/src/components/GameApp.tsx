@@ -76,6 +76,22 @@ const GameApp: React.FC = () => {
     window.location.reload()
   }
 
+  // The next level up, if there is one. Extreme! is the last rung.
+  const nextDifficulty = (() => {
+    const i = DIFFICULTY_ORDER.indexOf(difficulty)
+    return i >= 0 && i < DIFFICULTY_ORDER.length - 1 ? DIFFICULTY_ORDER[i + 1] : null
+  })()
+
+  // Continue at the next difficulty: switch the setting, then start a clean run.
+  // resetGame keeps the current difficulty, so the order matters.
+  const handleNextLevel = () => {
+    if (!nextDifficulty) return
+    setDifficulty(nextDifficulty)
+    resetGame()
+    window.location.reload()
+  }
+
+
   const handleRestart = () => {
     setRestartPending(true)
   }
@@ -197,6 +213,11 @@ const GameApp: React.FC = () => {
           <div style={{ fontFamily: 'Georgia, serif', backgroundColor: '#FFF8E7', color: '#2C1B18', border: '3px solid #D4AF37', borderRadius: '10px', padding: '28px', maxWidth: '820px', width: '90%', maxHeight: '85vh', overflowY: 'auto', textAlign: 'center' }}>
             <h2 style={{ margin: '0 0 12px 0', color: '#B8860B' }}>🏆 Victory!</h2>
             <p style={{ fontSize: '16px', lineHeight: 1.5 }}>The Declaration is signed!</p>
+            <p style={{ fontSize: '14px', lineHeight: 1.5, margin: '8px 0 0 0' }}>
+              {nextDifficulty
+                ? `Would you like to record this victory in the Hall of Fame, or take on the next level — ${DIFFICULTY_SETTINGS[nextDifficulty].label} (${DIFFICULTY_SETTINGS[nextDifficulty].tier}, ${DIFFICULTY_SETTINGS[nextDifficulty].requiredGreenColonies}/13 colonies green)?`
+                : 'Would you like to record this victory in the Hall of Fame? You have already reached the hardest level.'}
+            </p>
             {victoryRecord && (
               <div aria-label="Declaration of Independence plaque" style={{ border: '4px double #8B6914', backgroundColor: '#F5E6B8', borderRadius: '6px', padding: '14px 18px', margin: '12px 0', textAlign: 'left', fontSize: '15px', lineHeight: 1.7 }}>
                 <div style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '17px', color: '#6B4E0A', marginBottom: '6px' }}>Declaration of Independence</div>
@@ -230,7 +251,15 @@ const GameApp: React.FC = () => {
             </div>
             <h3 style={{ margin: '12px 0 4px 0' }}>Hall of Fame</h3>
             {renderLedger()}
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '16px' }}>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '16px', flexWrap: 'wrap' }}>
+              {nextDifficulty && (
+                <button
+                  onClick={handleNextLevel}
+                  style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: '#2C1B18', backgroundColor: '#D4AF37', border: '2px solid #2C1B18', borderRadius: '6px', padding: '8px 16px', cursor: 'pointer' }}
+                >
+                  Continue at {DIFFICULTY_SETTINGS[nextDifficulty].tier} ({DIFFICULTY_SETTINGS[nextDifficulty].requiredGreenColonies}/13)
+                </button>
+              )}
               <button onClick={handleFailureRestart} style={btnStyle}>Restart Game</button>
             </div>
           </div>

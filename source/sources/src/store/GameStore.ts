@@ -305,6 +305,18 @@ export const useGameStore = create<GameState & GameActions>()(
       setSelectedDelegateId: (delegateId) => set({ selectedDelegateId: delegateId }),
 
       resetGame: () => {
+        // Keep the difficulty the player chose - they may be moving up a level.
+        const keepDifficulty = get().difficulty
+        // Drop the stale save first, then write the fresh state below: the persist
+        // middleware re-saves on every set, so the new state (with the chosen
+        // difficulty) is what gets written, and no stale save is rehydrated.
+        try {
+          useGameStore.persist.clearStorage()
+        } catch {
+          if (typeof window !== 'undefined') {
+            window.localStorage.removeItem('declaration1776-save')
+          }
+        }
         set({
           currentDate: defaultGameState.currentDate,
           currentColony: defaultGameState.currentColony,
@@ -322,17 +334,9 @@ export const useGameStore = create<GameState & GameActions>()(
           victoryRecorded: false,
           colonySelectionCount: 0,
           debateResult: null,
-          actionPopup: null
-          // difficulty intentionally kept so the player can retry the same setting
+          actionPopup: null,
+          difficulty: keepDifficulty
         })
-        // Clear the persisted save (after set, which re-writes it) so no stale save is rehydrated
-        try {
-          useGameStore.persist.clearStorage()
-        } catch {
-          if (typeof window !== 'undefined') {
-            window.localStorage.removeItem('declaration1776-save')
-          }
-        }
       },
       
       recordVictory: (name) => {
