@@ -157,10 +157,10 @@ const GameApp: React.FC = () => {
           <button
             onClick={() => setShowWins(true)}
             title="Hall of Fame: previous victories"
-            aria-label="Wins - Hall of Fame"
-            style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: '#2C1B18', backgroundColor: '#FFF8DC', border: '2px solid #2C1B18', borderRadius: '6px', padding: '6px 14px', cursor: 'pointer' }}
+            aria-label="Hall of Fame - previous victories"
+            style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: '#2C1B18', backgroundColor: '#FFF8DC', border: '2px solid #2C1B18', borderRadius: '6px', padding: '6px 14px', cursor: 'pointer', whiteSpace: 'nowrap' }}
           >
-            Wins
+            Hall of Fame
           </button>
           <button
             onClick={handleRestart}
