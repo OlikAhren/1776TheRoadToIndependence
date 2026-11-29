@@ -163,6 +163,18 @@ export const DIFFICULTY_SETTINGS: Record<Difficulty, { label: string; tier: stri
   extreme: { label: 'Join or Die!', tier: 'Extreme!', requiredGreenColonies: 13 }
 }
 
+// The next difficulty up that the player has NOT already satisfied. Continuing at a level whose
+// colony target is already met would award another victory immediately, so those levels are
+// skipped: the player continues at the next level they can still earn.
+export const nextUnreachedDifficulty = (current: Difficulty, greenColonies: number): Difficulty | null => {
+  const i = DIFFICULTY_ORDER.indexOf(current)
+  for (let j = i + 1; j < DIFFICULTY_ORDER.length; j++) {
+    const key = DIFFICULTY_ORDER[j]
+    if (DIFFICULTY_SETTINGS[key].requiredGreenColonies > greenColonies) return key
+  }
+  return null
+}
+
 export const LEDGER_KEY = 'declaration1776-ledger'
 export const LEDGER_CAP = 100
 export const NAME_LENGTH_ERROR = 'Please enter a name of 2-24 characters.'
@@ -281,6 +293,7 @@ interface GameActions {
   recordVictory: (name: string) => { ok: boolean; error?: string }
   getLedger: () => VictoryEntry[]
   setDifficulty: (difficulty: Difficulty) => void
+  continueToNextDifficulty: () => boolean
   getGreenColonyCount: () => number
   checkEndConditions: () => void
   advanceDateByDays: (days: number) => void
@@ -350,9 +363,45 @@ export const useGameStore = create<GameState & GameActions>()(
         return { ok: true }
       },
 
+      // Continue onward from a victory: the run carries over as it stands - same date, same
+      // funds, same delegate support, same colonies - but the target rises to the next
+      // difficulty. This attempt earns no Hall of Fame entry; that is the trade the player makes.
+      continueToNextDifficulty: () => {
+        if (get().gameStatus !== 'victory') return false
+        const next = nextUnreachedDifficulty(get().difficulty, get().getGreenColonyCount())
+        if (!next) return false
+        set({
+          difficulty: next,
+          gameStatus: 'playing',
+          failureReason: null,
+          victoryRecord: null,
+          victoryName: null,
+          victoryRecorded: false,
+          selectedDelegateId: null,
+          debateResult: null,
+          actionPopup: null
+        })
+        return true
+      },
+
       getLedger: () => readLedger(),
 
       setDifficulty: (difficulty) => {
+        // Switching to a setting the run has already satisfied (or already failed) would end
+        // the game on the spot without the player doing anything, so those changes are refused.
+        const greenColonies = get().getGreenColonyCount()
+        const required = DIFFICULTY_SETTINGS[difficulty].requiredGreenColonies
+        if (greenColonies >= required) {
+          get().showActionPopup(
+            'Difficulty unchanged',
+            `You already have ${greenColonies} colonies green, so ${DIFFICULTY_SETTINGS[difficulty].label} (${DIFFICULTY_SETTINGS[difficulty].requiredGreenColonies}/13) would end the game immediately.`,
+            'error'
+          )
+          return
+        }
+        const now = parseGameDate(get().currentDate)
+        const deadline = parseGameDate(FAILURE_DEADLINE_LABEL)
+        if (!!now && !!deadline && now.getTime() >= deadline.getTime() && difficulty !== get().difficulty) return
         set({ difficulty })
         get().checkEndConditions()
       },

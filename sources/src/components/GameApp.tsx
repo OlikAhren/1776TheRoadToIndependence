@@ -2,7 +2,7 @@ import React from 'react'
 import ColonyMap, { COLONY_MAP_HEIGHT } from './ColonyMap'
 import DelegatePanel from './DelegatePanel'
 import Timeline from './Timeline'
-import { useGameStore, DIFFICULTY_ORDER, DIFFICULTY_SETTINGS, FAILURE_DEADLINE_LABEL } from '../store/GameStore'
+import { useGameStore, DIFFICULTY_ORDER, DIFFICULTY_SETTINGS, FAILURE_DEADLINE_LABEL, nextUnreachedDifficulty } from '../store/GameStore'
 
 const GameApp: React.FC = () => {
   const resetGame = useGameStore(state => state.resetGame)
@@ -12,6 +12,8 @@ const GameApp: React.FC = () => {
   const failureReason = useGameStore(state => state.failureReason)
   const resources = useGameStore(state => state.resources)
   const setDifficulty = useGameStore(state => state.setDifficulty)
+  const continueToNextDifficulty = useGameStore(state => state.continueToNextDifficulty)
+  const getDaysUntilDeadline = useGameStore(state => state.getDaysUntilDeadline)
   const debateResult = useGameStore(state => state.debateResult)
   const dismissDebateResult = useGameStore(state => state.dismissDebateResult)
   const actionPopup = useGameStore(state => state.actionPopup)
@@ -76,20 +78,18 @@ const GameApp: React.FC = () => {
     window.location.reload()
   }
 
-  // The next level up, if there is one. Extreme! is the last rung.
-  const nextDifficulty = (() => {
-    const i = DIFFICULTY_ORDER.indexOf(difficulty)
-    return i >= 0 && i < DIFFICULTY_ORDER.length - 1 ? DIFFICULTY_ORDER[i + 1] : null
-  })()
+  // The next level up, if there is one. Extreme! is the last rung, and a level the run has
+  // already satisfied is skipped (continuing there would win on the spot).
+  const nextDifficulty = nextUnreachedDifficulty(difficulty, greenCount)
+  // Days left before July 2 - the stake of continuing.
+  const daysLeft = getDaysUntilDeadline()
+  const canContinue = !!nextDifficulty && daysLeft > 0
 
-  // Continue at the next difficulty: switch the setting, then start a clean run.
-  // resetGame keeps the current difficulty, so the order matters.
+  // Continue onward: the run carries over as it stands (date, funds, support, colonies) and
+  // the target rises to the next difficulty. No reset, no new Hall of Fame entry.
   const handleNextLevel = () => {
-    if (!nextDifficulty) return
-    // Reset first (that returns the difficulty to Easy), then move up to the next level.
-    resetGame()
-    setDifficulty(nextDifficulty)
-    window.location.reload()
+    if (!canContinue) return
+    continueToNextDifficulty()
   }
 
 
@@ -221,6 +221,21 @@ const GameApp: React.FC = () => {
                 <span style={{ fontWeight: 'bold' }}>
                   {DIFFICULTY_SETTINGS[nextDifficulty].label} ({DIFFICULTY_SETTINGS[nextDifficulty].tier}, {DIFFICULTY_SETTINGS[nextDifficulty].requiredGreenColonies}/13 colonies green)
                 </span>
+                {daysLeft > 0 ? (
+                  <>
+                    <br />
+                    <span style={{ fontSize: '13px', opacity: 0.85 }}>
+                      You keep your colonies, your funds and your {daysLeft} remaining day{daysLeft === 1 ? '' : 's'} — but this attempt earns no Hall of Fame entry.
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <br />
+                    <span style={{ fontSize: '13px', opacity: 0.85, color: '#B71C1C' }}>
+                      There is no time left before July 2, so there is nothing to carry on into.
+                    </span>
+                  </>
+                )}
               </p>
             ) : (
               <p style={{ fontSize: '14px', lineHeight: 1.5, margin: '8px 0 0 0' }}>
@@ -266,7 +281,11 @@ const GameApp: React.FC = () => {
               {nextDifficulty && (
                 <button
                   onClick={handleNextLevel}
-                  style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: '#2C1B18', backgroundColor: '#D4AF37', border: '2px solid #2C1B18', borderRadius: '6px', padding: '8px 16px', cursor: 'pointer' }}
+                  disabled={!canContinue}
+                  title={canContinue
+                    ? 'Carry this run on at the next difficulty. Your colonies, funds and remaining days carry over, and this attempt is not recorded.'
+                    : 'There is no time left before July 2 to carry on into.'}
+                  style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: canContinue ? '#2C1B18' : '#666', backgroundColor: canContinue ? '#D4AF37' : '#ccc', border: '2px solid #2C1B18', borderRadius: '6px', padding: '8px 16px', cursor: canContinue ? 'pointer' : 'not-allowed' }}
                 >
                   Continue at {DIFFICULTY_SETTINGS[nextDifficulty].tier} ({DIFFICULTY_SETTINGS[nextDifficulty].requiredGreenColonies}/13)
                 </button>
