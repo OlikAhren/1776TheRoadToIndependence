@@ -305,8 +305,8 @@ export const useGameStore = create<GameState & GameActions>()(
       setSelectedDelegateId: (delegateId) => set({ selectedDelegateId: delegateId }),
 
       resetGame: () => {
-        // Keep the difficulty the player chose - they may be moving up a level.
-        const keepDifficulty = get().difficulty
+        // A restart always returns to the easiest setting. Moving up a level is a
+        // separate, explicit action that sets the difficulty after this reset.
         // Drop the stale save first, then write the fresh state below: the persist
         // middleware re-saves on every set, so the new state (with the chosen
         // difficulty) is what gets written, and no stale save is rehydrated.
@@ -335,7 +335,7 @@ export const useGameStore = create<GameState & GameActions>()(
           colonySelectionCount: 0,
           debateResult: null,
           actionPopup: null,
-          difficulty: keepDifficulty
+          difficulty: defaultGameState.difficulty
         })
       },
       
