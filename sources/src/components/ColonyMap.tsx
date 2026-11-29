@@ -16,9 +16,33 @@ export const COLONY_MAP_HEIGHT = 880
 // The US flag drawn as inline SVG. The 🇺🇸 emoji is two Regional Indicator code points,
 // which only render as a flag on systems with a flag-emoji font (Windows and older Android
 // show the letters "US" instead), so the popup uses a drawn flag instead.
+// A five-pointed star, as SVG polygon points, centred on (cx, cy).
+const starPoints = (cx: number, cy: number, r: number): string => {
+  const pts: string[] = []
+  for (let i = 0; i < 10; i++) {
+    const radius = i % 2 === 0 ? r : r * 0.382
+    const angle = (Math.PI / 5) * i - Math.PI / 2
+    pts.push(`${(cx + radius * Math.cos(angle)).toFixed(3)},${(cy + radius * Math.sin(angle)).toFixed(3)}`)
+  }
+  return pts.join(' ')
+}
+
 const AmericanFlag: React.FC<{ size?: number }> = ({ size = 26 }) => {
   const stripe = 10 / 13
   const redOffsets = [0, 2, 4, 6, 8, 10, 12].map(i => i * stripe)
+  // The canton covers the top seven stripes and two-fifths of the flag's width.
+  const cantonWidth = 7.6
+  const cantonHeight = 10 * (7 / 13)
+  // Fifty stars in nine rows, alternating six and five.
+  const stars: { x: number; y: number }[] = []
+  for (let row = 0; row < 9; row++) {
+    const count = row % 2 === 0 ? 6 : 5
+    const rowY = cantonHeight * ((row + 0.5) / 9)
+    for (let col = 0; col < count; col++) {
+      const x = cantonWidth * ((col + 0.5) / count)
+      stars.push({ x, y: rowY })
+    }
+  }
   return (
     <svg
       width={size}
@@ -32,7 +56,10 @@ const AmericanFlag: React.FC<{ size?: number }> = ({ size = 26 }) => {
       {redOffsets.map((y, i) => (
         <rect key={i} x="0" y={y} width="19" height={stripe} fill="#B22234" />
       ))}
-      <rect x="0" y="0" width="7.6" height="10 * (7 / 13)" fill="#3C3B6E" />
+      <rect x="0" y="0" width={cantonWidth} height={cantonHeight} fill="#3C3B6E" />
+      {stars.map((s, i) => (
+        <polygon key={i} points={starPoints(s.x, s.y, 0.22)} fill="#FFFFFF" />
+      ))}
     </svg>
   )
 }
