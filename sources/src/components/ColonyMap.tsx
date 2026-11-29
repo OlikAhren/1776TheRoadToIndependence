@@ -203,7 +203,7 @@ const ColonyMap: React.FC = () => {
           style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}
         >
           <div style={{ fontFamily: 'Georgia, serif', backgroundColor: '#FFF8E7', color: '#2C1B18', border: '3px solid #2C1B18', borderRadius: '10px', padding: '24px 28px', maxWidth: '760px', width: '92%', maxHeight: '92vh', overflowY: 'auto', textAlign: 'left' }}>
-            <h2 style={{ margin: '0 0 12px 0', textAlign: 'center', fontSize: '21px' }}>🏴 {grandUnionFlag.title}</h2>
+            <h2 style={{ margin: '0 0 12px 0', textAlign: 'center', fontSize: '21px' }}>🇺🇸 {grandUnionFlag.title}</h2>
             <p style={{ fontSize: '13px', lineHeight: 1.5, margin: '0 0 12px 0' }}>{grandUnionFlag.intro}</p>
             {grandUnionFlag.sections.map((section: { heading: string; bullets: string[] }) => (
               <div key={section.heading} style={{ marginBottom: '10px' }}>
