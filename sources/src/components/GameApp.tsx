@@ -91,7 +91,7 @@ const GameApp: React.FC = () => {
       <header style={{ display: 'flex', alignItems: 'flex-start', marginBottom: '8px' }}>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px', color: '#2C1B18', fontSize: '13px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontWeight: 'bold' }}>Difficulty Setting</span>
+            <span style={{ fontWeight: 'bold' }}>Difficulty:</span>
             <span
               title="Difficulty tier and the number of colonies you need green"
               aria-label={`Difficulty tier: ${DIFFICULTY_SETTINGS[difficulty].tier}, needs ${DIFFICULTY_SETTINGS[difficulty].requiredGreenColonies} of 13 colonies green`}
