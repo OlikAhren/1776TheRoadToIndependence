@@ -86,8 +86,9 @@ const GameApp: React.FC = () => {
   // resetGame keeps the current difficulty, so the order matters.
   const handleNextLevel = () => {
     if (!nextDifficulty) return
-    setDifficulty(nextDifficulty)
+    // Reset first (that returns the difficulty to Easy), then move up to the next level.
     resetGame()
+    setDifficulty(nextDifficulty)
     window.location.reload()
   }
 
