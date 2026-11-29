@@ -312,9 +312,9 @@ const GameApp: React.FC = () => {
           <div style={{ fontFamily: 'Georgia, serif', backgroundColor: '#FFF8E7', color: '#2C1B18', border: '3px solid #2C1B18', borderRadius: '10px', padding: '28px', maxWidth: '820px', width: '90%', maxHeight: '85vh', overflowY: 'auto' }}>
             <h2 style={{ margin: '0 0 12px 0', textAlign: 'center' }}>Hall of Fame</h2>
             {renderLedger()}
-            <div style={{ marginTop: '18px', paddingTop: '12px', borderTop: '1px solid rgba(44,27,24,0.25)', textAlign: 'left' }}>
-              <div style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '4px' }}>Game Credits:</div>
-              <div style={{ fontSize: '13px' }}>Game Design and Coding: Olik Ahren</div>
+            <div style={{ marginTop: '18px', paddingTop: '12px', borderTop: '1px solid rgba(44,27,24,0.25)', textAlign: 'center' }}>
+              <h2 style={{ margin: '0 0 6px 0', textAlign: 'center' }}>Game Credits:</h2>
+              <div style={{ fontSize: '15px' }}>Game Design and Coding: Olik Ahren</div>
             </div>
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: '16px' }}>
               <button onClick={() => setShowWins(false)} style={btnStyle}>Close</button>
