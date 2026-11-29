@@ -98,25 +98,25 @@ const GameApp: React.FC = () => {
               style={{
                 display: 'inline-block',
                 // Fixed width so the box stays the same size as the setting changes.
-                width: '132px',
+                width: '120px',
                 boxSizing: 'border-box',
                 textAlign: 'center',
                 whiteSpace: 'nowrap',
                 fontWeight: 'bold',
-                fontSize: '12px',
+                fontSize: '11px',
                 color: '#2C1B18',
                 backgroundColor: '#FFF8DC',
                 border: '2px solid #2C1B18',
                 borderRadius: '4px',
-                padding: '1px 6px'
+                padding: '1px 5px'
               }}
             >
               {DIFFICULTY_SETTINGS[difficulty].tier} ({DIFFICULTY_SETTINGS[difficulty].requiredGreenColonies}/13)
             </span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
             <button onClick={() => cycleDifficulty(-1)} aria-label="Previous difficulty" title="Previous difficulty" style={arrowStyle}>◀</button>
-            <span style={{ width: '166px', textAlign: 'center', whiteSpace: 'nowrap' }}>{DIFFICULTY_SETTINGS[difficulty].label}</span>
+            <span style={{ width: '150px', textAlign: 'center', whiteSpace: 'nowrap', fontSize: '12px' }}>{DIFFICULTY_SETTINGS[difficulty].label}</span>
             <button onClick={() => cycleDifficulty(1)} aria-label="Next difficulty" title="Next difficulty" style={arrowStyle}>▶</button>
           </div>
         </div>
