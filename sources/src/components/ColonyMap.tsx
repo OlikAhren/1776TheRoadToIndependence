@@ -202,15 +202,15 @@ const ColonyMap: React.FC = () => {
           aria-label="The Grand Union Flag"
           style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}
         >
-          <div style={{ fontFamily: 'Georgia, serif', backgroundColor: '#FFF8E7', color: '#2C1B18', border: '3px solid #2C1B18', borderRadius: '10px', padding: '28px', maxWidth: '560px', width: '90%', maxHeight: '85vh', overflowY: 'auto', textAlign: 'left' }}>
+          <div style={{ fontFamily: 'Georgia, serif', backgroundColor: '#FFF8E7', color: '#2C1B18', border: '3px solid #2C1B18', borderRadius: '10px', padding: '24px 28px', maxWidth: '760px', width: '92%', maxHeight: '92vh', overflowY: 'auto', textAlign: 'left' }}>
             <h2 style={{ margin: '0 0 12px 0', textAlign: 'center', fontSize: '21px' }}>🏴 {grandUnionFlag.title}</h2>
-            <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 14px 0' }}>{grandUnionFlag.intro}</p>
+            <p style={{ fontSize: '13px', lineHeight: 1.5, margin: '0 0 12px 0' }}>{grandUnionFlag.intro}</p>
             {grandUnionFlag.sections.map((section: { heading: string; bullets: string[] }) => (
-              <div key={section.heading} style={{ marginBottom: '12px' }}>
+              <div key={section.heading} style={{ marginBottom: '10px' }}>
                 <h3 style={{ margin: '0 0 6px 0', fontSize: '14px', color: '#6B4E0A' }}>{section.heading}</h3>
-                <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '13px', lineHeight: 1.55 }}>
+                <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px', lineHeight: 1.45 }}>
                   {section.bullets.map((bullet: string) => (
-                    <li key={bullet.slice(0, 40)} style={{ marginBottom: '6px' }}>{bullet}</li>
+                    <li key={bullet.slice(0, 40)} style={{ marginBottom: '5px' }}>{bullet}</li>
                   ))}
                 </ul>
               </div>
