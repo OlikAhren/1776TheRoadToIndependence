@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useGameStore } from '../store/GameStore'
+import grandUnionFlag from '../data/grandUnionFlag.json'
 import type { Colony } from '../types/game'
 
 // Display order for the colony grid: left to right, top to bottom.
@@ -15,6 +16,8 @@ export const COLONY_MAP_HEIGHT = 880
 const ColonyMap: React.FC = () => {
   const { colonies, selectedColonyId, selectColony, delegates } = useGameStore()
   const [hoveredColony, setHoveredColony] = useState<string | null>(null)
+  // Clicking the thirteen-colonies artwork opens the Grand Union Flag history popup.
+  const [showFlagInfo, setShowFlagInfo] = useState(false)
   
   // Calculate colony voting status (fraction of delegates at 100% support)
   const getColonyVotingStatus = (colonyName: string): { percentage: number; status: 'red' | 'orange' | 'green'; hundredPercentDelegates: number; totalDelegates: number } => {
@@ -180,15 +183,49 @@ const ColonyMap: React.FC = () => {
         <img
           src={`${import.meta.env.BASE_URL}original-thirteen-colonies.png`}
           alt="Map of the original thirteen colonies"
-          title="The Original Thirteen Colonies"
+          title="The Original Thirteen Colonies — click to learn about the Grand Union Flag"
+          onClick={() => setShowFlagInfo(true)}
           style={{
             maxWidth: '100%',
             maxHeight: '100%',
             objectFit: 'contain',
-            display: 'block'
+            display: 'block',
+            cursor: 'pointer'
           }}
         />
       </div>
+
+      {showFlagInfo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="The Grand Union Flag"
+          style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}
+        >
+          <div style={{ fontFamily: 'Georgia, serif', backgroundColor: '#FFF8E7', color: '#2C1B18', border: '3px solid #2C1B18', borderRadius: '10px', padding: '28px', maxWidth: '560px', width: '90%', maxHeight: '85vh', overflowY: 'auto', textAlign: 'left' }}>
+            <h2 style={{ margin: '0 0 12px 0', textAlign: 'center', fontSize: '21px' }}>🏴 {grandUnionFlag.title}</h2>
+            <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 14px 0' }}>{grandUnionFlag.intro}</p>
+            {grandUnionFlag.sections.map((section: { heading: string; bullets: string[] }) => (
+              <div key={section.heading} style={{ marginBottom: '12px' }}>
+                <h3 style={{ margin: '0 0 6px 0', fontSize: '14px', color: '#6B4E0A' }}>{section.heading}</h3>
+                <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '13px', lineHeight: 1.55 }}>
+                  {section.bullets.map((bullet: string) => (
+                    <li key={bullet.slice(0, 40)} style={{ marginBottom: '6px' }}>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '6px' }}>
+              <button
+                onClick={() => setShowFlagInfo(false)}
+                style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: '#FFFFFF', backgroundColor: '#2C1B18', border: 'none', borderRadius: '6px', padding: '8px 16px', cursor: 'pointer' }}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
