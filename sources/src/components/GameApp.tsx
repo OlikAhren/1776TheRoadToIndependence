@@ -214,11 +214,21 @@ const GameApp: React.FC = () => {
           <div style={{ fontFamily: 'Georgia, serif', backgroundColor: '#FFF8E7', color: '#2C1B18', border: '3px solid #D4AF37', borderRadius: '10px', padding: '28px', maxWidth: '820px', width: '90%', maxHeight: '85vh', overflowY: 'auto', textAlign: 'center' }}>
             <h2 style={{ margin: '0 0 12px 0', color: '#B8860B' }}>🏆 Victory!</h2>
             <p style={{ fontSize: '16px', lineHeight: 1.5 }}>The Declaration is signed!</p>
-            <p style={{ fontSize: '14px', lineHeight: 1.5, margin: '8px 0 0 0' }}>
-              {nextDifficulty
-                ? `Would you like to record this victory in the Hall of Fame, or take on the next level — ${DIFFICULTY_SETTINGS[nextDifficulty].label} (${DIFFICULTY_SETTINGS[nextDifficulty].tier}, ${DIFFICULTY_SETTINGS[nextDifficulty].requiredGreenColonies}/13 colonies green)?`
-                : 'Would you like to record this victory in the Hall of Fame? You have already reached the hardest level.'}
-            </p>
+            {nextDifficulty ? (
+              <p style={{ fontSize: '14px', lineHeight: 1.5, margin: '8px 0 0 0' }}>
+                Would you like to record this victory in the Hall of Fame, or take on the next level?
+                <br />
+                <span style={{ fontWeight: 'bold' }}>
+                  {DIFFICULTY_SETTINGS[nextDifficulty].label} ({DIFFICULTY_SETTINGS[nextDifficulty].tier}, {DIFFICULTY_SETTINGS[nextDifficulty].requiredGreenColonies}/13 colonies green)
+                </span>
+              </p>
+            ) : (
+              <p style={{ fontSize: '14px', lineHeight: 1.5, margin: '8px 0 0 0' }}>
+                Would you like to record this victory in the Hall of Fame?
+                <br />
+                <span style={{ fontWeight: 'bold' }}>You have already reached the hardest level.</span>
+              </p>
+            )}
             {victoryRecord && (
               <div aria-label="Declaration of Independence plaque" style={{ border: '4px double #8B6914', backgroundColor: '#F5E6B8', borderRadius: '6px', padding: '14px 18px', margin: '12px 0', textAlign: 'left', fontSize: '15px', lineHeight: 1.7 }}>
                 <div style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '17px', color: '#6B4E0A', marginBottom: '6px' }}>Declaration of Independence</div>
