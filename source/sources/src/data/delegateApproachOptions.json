@@ -230,7 +230,7 @@
         "max": 5
       },
       {
-        "text": "Tell him that our rights come from God and not from any king, and that the law must protect every man the same.",
+        "text": "Tell him that the law must protect every man's rights the same way, and that no man should be above the law.",
         "band": "good",
         "min": -1,
         "max": 10
@@ -1840,7 +1840,7 @@
         "max": 10
       },
       {
-        "text": "Say that Congress should handle matters for all America, while Virginia controls its own trade and courts. We should not trade a ruler in London for one in Philadelphia.",
+        "text": "Say that Congress should handle matters for all America, while Virginia controls its own trade and courts. We should not trade a ruler in Britain for one in Philadelphia.",
         "band": "good",
         "min": -5,
         "max": 25
