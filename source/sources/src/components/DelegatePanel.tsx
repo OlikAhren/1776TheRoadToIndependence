@@ -329,10 +329,8 @@ const DelegatePanel: React.FC = () => {
     const opts = optionsFor(kind)
     if (opts.length === 0) { if (kind === 'mail') runMail(undefined); else runMeet(undefined); return }
     setApproachOrder(shuffledIndices(opts.length))
-    // The neutral option stays pre-selected wherever it lands, so sending without reading
-    // still gives the neutral outcome (as before). Only the position on screen changes.
-    const neutralIdx = opts.findIndex(o => o.band === 'neutral')
-    setApproachChoice(neutralIdx >= 0 ? neutralIdx : 0)
+    // Nothing is pre-selected: the player must choose an option before they can act.
+    setApproachChoice(null)
     setApproachPrompt({ kind, delegateId: delegate.id })
   }
   const runMail = (approach: ApproachOption | undefined) => {
@@ -377,9 +375,11 @@ const DelegatePanel: React.FC = () => {
   }
   const confirmApproach = () => {
     if (!approachPrompt) return
+    // No option picked yet: do nothing. The button stays disabled until a choice is made.
+    if (approachChoice === null) return
     const kind = approachPrompt.kind
     const opts = optionsFor(kind)
-    const choice = approachChoice === null ? undefined : opts[approachChoice]
+    const choice = opts[approachChoice]
     setApproachPrompt(null)
     setApproachChoice(null)
     if (kind === 'mail') runMail(choice); else runMeet(choice)
@@ -640,7 +640,14 @@ const DelegatePanel: React.FC = () => {
                 ))}
               </div>
               <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginTop: '20px' }}>
-                <button onClick={confirmApproach} style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: '#FFFFFF', backgroundColor: '#2C1B18', border: 'none', borderRadius: '6px', padding: '8px 16px', cursor: 'pointer' }}>{approachPrompt.kind === 'mail' ? 'Send the Letter' : 'Meet in Private'}</button>
+                <button
+                  onClick={confirmApproach}
+                  disabled={approachChoice === null}
+                  title={approachChoice === null ? 'Choose one of the options above first.' : undefined}
+                  style={{ fontFamily: 'Georgia, serif', fontSize: '14px', fontWeight: 'bold', color: approachChoice === null ? '#888' : '#FFFFFF', backgroundColor: approachChoice === null ? '#B9B9B9' : '#2C1B18', border: 'none', borderRadius: '6px', padding: '8px 16px', cursor: approachChoice === null ? 'not-allowed' : 'pointer' }}
+                >
+                  {approachPrompt.kind === 'mail' ? 'Send the Letter' : 'Meet in Private'}
+                </button>
                 <button onClick={() => { setApproachPrompt(null); setApproachChoice(null) }} style={{ fontFamily: 'Georgia, serif', fontSize: '14px', color: '#2C1B18', backgroundColor: 'transparent', border: '2px solid #2C1B18', borderRadius: '6px', padding: '8px 16px', cursor: 'pointer' }}>Cancel</button>
               </div>
             </div>
