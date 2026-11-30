@@ -1760,19 +1760,19 @@
   "va_thomas_jefferson": {
     "mail": [
       {
-        "text": "Appeal to Thomas Jefferson's Virginia values.",
+        "text": "Tell him that Virginia's farmers, planters and traders must have a real say in how the new government is run.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Tell him that our rights come from God and not from any king, and that the new government must protect those same rights for every man.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Tell him that he stands to gain the most from independence, and that his land and money will be safer once Britain lets us go.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1786,19 +1786,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Thomas Jefferson's Virginia values.",
+        "text": "Ask him what Virginia's farms and shops will need to keep working well under a government of our own.",
         "band": "neutral",
         "min": -5,
         "max": 20
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Tell him that freedom means the same right to live as our own for every man, and that our new government must promise it in plain words.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Tell him that independence will make his money safer and his standing in Virginia greater, so he should sign.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2108,19 +2108,19 @@
   "sc_edward_rutledge": {
     "mail": [
       {
-        "text": "Say that you must have seen fine paintings, statues, and buildings while traveling in Europe. Ask which of those styles America should copy.",
+        "text": "Ask him about the fine paintings and statues he saw on his travels in Europe, and hope he will tell us what they show about our new republic.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Say that Charleston's safety and wealth matter as much as Boston's or Philadelphia's. The southern colonies will not join a lasting union unless they are treated fairly.",
+        "text": "Tell him that Charleston matters as much to Congress as Boston or Philadelphia, and that South Carolina must not be pushed aside.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Say that South Carolina would be better off with its old royal government back. The new committees that now run the colony have no right to rule.",
+        "text": "Tell him that South Carolina would do better with its old royal government back, and that the new Congress has done nothing for it.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2128,19 +2128,19 @@
     ],
     "meet": [
       {
-        "text": "Say that the ancient Greeks and Romans used symbols to show what their republics stood for. Ask if the colonies could pick symbols from old history too.",
+        "text": "Ask him how the old Greeks and Romans used symbols to show what their republics stood for, and what ours should use.",
         "band": "neutral",
         "min": -5,
         "max": 10
       },
       {
-        "text": "Say that South Carolina has shown it can govern itself without a royal governor. Independence should honor the constitution your colony built, not put it under a far-off power.",
+        "text": "Tell him that South Carolina has already shown it can govern itself without a royal governor, and that the new Congress must treat it as an equal.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Say that South Carolina's gentlemen are rich while the northern colonies suffer most in this fight. Congress should not let wealthy southern planters slow down big decisions.",
+        "text": "Tell him that South Carolina's gentlemen are rich while the northern colonies suffer most, and that we should slow the vote down.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2234,19 +2234,19 @@
   "sc_arthur_middleton": {
     "mail": [
       {
-        "text": "Say that you must have seen fine paintings, statues, and buildings while traveling in Europe. Ask which of those styles America should copy.",
+        "text": "Tell him you hope his travels in Europe showed him many fine paintings and statues, and that you hope the new country will keep building fine things too.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Say that Charleston's safety and wealth matter as much as Boston's or Philadelphia's. The southern colonies will not join a lasting union unless they are treated fairly.",
+        "text": "Tell him that the safety and wealth of Charleston matter to Congress as much as Boston and Philadelphia, and that South Carolina must not be left out.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Say that South Carolina would be better off with its old royal government back. The new committees that now run the colony have no right to rule.",
+        "text": "Tell him that South Carolina would be better off under its old royal government, and that the new Congress has done nothing for the colony.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2254,19 +2254,19 @@
     ],
     "meet": [
       {
-        "text": "Say that the ancient Greeks and Romans used symbols to show what their republics stood for. Ask if the colonies could pick symbols from old history too.",
+        "text": "Ask him how the old Greeks and Romans used symbols to show what their republics stood for, and ask what symbols our new one should use.",
         "band": "neutral",
         "min": -5,
         "max": 10
       },
       {
-        "text": "Say that South Carolina has shown it can govern itself without a royal governor. Independence should honor the constitution your colony built, not put it under a far-off power.",
+        "text": "Tell him that South Carolina has already shown it can run itself without a royal governor, and that the new Congress must give it a fair share of the say.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Say that South Carolina's gentlemen are rich while the northern colonies suffer most in this fight. Congress should not let wealthy southern planters slow down big decisions.",
+        "text": "Tell him that South Carolina's gentlemen are rich while the northern colonies suffer most, and that we should hold off on the vote.",
         "band": "bad",
         "min": -25,
         "max": 5
