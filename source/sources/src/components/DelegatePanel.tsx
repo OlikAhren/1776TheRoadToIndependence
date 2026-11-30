@@ -213,6 +213,8 @@ const DelegatePanel: React.FC = () => {
           flex: 1,
           minHeight: 0,
           overflowY: 'auto',
+          paddingRight: '12px',
+          scrollbarGutter: 'stable',
           display: 'flex',
           flexDirection: 'column'
         }}>
@@ -413,7 +415,9 @@ const DelegatePanel: React.FC = () => {
         ← Back to delegates
       </button>
 
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+      {/* The scrollbar is drawn over the panel's right edge, so keep a gutter clear of it:
+          otherwise it covers the text and the Mail / Meet buttons. */}
+      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', paddingRight: '12px', scrollbarGutter: 'stable' }}>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
         <h2 style={{ margin: 0 }}>{delegate.name}</h2>
