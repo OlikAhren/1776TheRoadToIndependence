@@ -760,7 +760,7 @@
     ],
     "meet": [
       {
-        "text": "Say our colleges should teach more history, thinking, and farming. This would help young men serve the public and run farms.",
+        "text": "Say our colleges should teach more history, thinking, and farming. This would help young men serve the public and look after their own lands.",
         "band": "neutral",
         "min": -5,
         "max": 10
@@ -850,7 +850,7 @@
         "max": 10
       },
       {
-        "text": "Say that no free American government should give one church power over what people believe. Let everyone worship freely.",
+        "text": "Say that no free American government should give one church power over what people believe. Let Presbyterians, Anglicans, Baptists and others worship freely.",
         "band": "good",
         "min": -5,
         "max": 25
@@ -886,7 +886,7 @@
     ],
     "meet": [
       {
-        "text": "Say that the American learned society would gain much from more tools for its tests with electricity, light, and science.",
+        "text": "Say that the American Philosophical Society would gain much from more tools for its tests with electricity, light, and science.",
         "band": "neutral",
         "min": -5,
         "max": 10
