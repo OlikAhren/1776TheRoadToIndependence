@@ -128,19 +128,19 @@
   "ma_john_hancock": {
     "mail": [
       {
-        "text": "Speak to John Hancock about the values he holds as a man of Massachusetts.",
+        "text": "Tell him that Massachusetts needs a strong voice in Congress, and that we hope he will use his influence to help our trade.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make your words public and stirring. Speak to his rank and his power to move people.",
+        "text": "Tell him that every man in Boston is watching him, and that his open support will bring the rest of the colonies with us.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Speak to his private doubts and to the hard money losses of his trade.",
+        "text": "Tell him that his trading ships are in danger while Britain is angry, and that only a quiet agreement would save his money.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -154,19 +154,19 @@
     ],
     "meet": [
       {
-        "text": "Speak to John Hancock about the values he holds as a man of Massachusetts.",
+        "text": "Ask him what Boston's merchants need from the new government, and say that Massachusetts hopes he will speak for them.",
         "band": "neutral",
         "min": -5,
         "max": 20
       },
       {
-        "text": "Make your words public and stirring. Speak to his rank and his power to move people.",
+        "text": "Tell him that his name and his courage carry more weight with the other colonies than any other man's, and ask him to lead them.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Speak to his private doubts and to the hard money losses of his trade.",
+        "text": "Tell him that his own fortune is in danger while Britain is angry, and that only giving in now would keep his ships sailing.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -224,19 +224,19 @@
   "ma_john_adams": {
     "mail": [
       {
-        "text": "Speak to John Adams about the values he holds as a man of Massachusetts.",
+        "text": "Tell him that Massachusetts wants the new government to protect the rights of ordinary people, not only the rich.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Speak to what he truly believes and to the ideas he has already told everyone he stands for.",
+        "text": "Tell him that our rights come from God and not from any king, and that the law must protect every man the same.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Speak to his money and business, and to what independence would pay him.",
+        "text": "Tell him that lawyers like him will make the most money under a new government, and that he should support it.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -244,19 +244,19 @@
     ],
     "meet": [
       {
-        "text": "Speak to John Adams about the values he holds as a man of Massachusetts.",
+        "text": "Ask him how the new government should treat the people who lost the most under British rule.",
         "band": "neutral",
         "min": -5,
         "max": 20
       },
       {
-        "text": "Speak to what he truly believes and to the ideas he has already told everyone he stands for.",
+        "text": "Tell him that every man must be judged by the same law, and that our new government must say so in writing.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Speak to his money and business, and to what independence would pay him.",
+        "text": "Tell him that his legal work will earn him a fine living under a new government, and that he should support it for that reason.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -434,19 +434,19 @@
   "ct_roger_sherman": {
     "mail": [
       {
-        "text": "Speak to Roger Sherman about the values of Connecticut.",
+        "text": "Tell him that Connecticut hopes the new government will keep taxes low, so our farmers can still make a living.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Show him the real costs and gains for his own colony.",
+        "text": "Tell him what independence will cost Connecticut and what it will bring us, and ask him to weigh both sides.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Speak to his sense of duty and big ideals.",
+        "text": "Tell him that Connecticut should follow the other colonies and vote yes, even if we are not ready for it.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -460,19 +460,19 @@
     ],
     "meet": [
       {
-        "text": "Speak to Roger Sherman about the values of Connecticut.",
+        "text": "Ask him how Connecticut's shops and farms will fare under a government of our own.",
         "band": "neutral",
         "min": -5,
         "max": 20
       },
       {
-        "text": "Show him the real costs and gains for his own colony.",
+        "text": "Tell him that no plan will suit every colony, and that he is the man who can find the one that does.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Speak to his sense of duty and big ideals.",
+        "text": "Tell him that great speeches and high ideals will not settle this, and that he should stop arguing.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1076,19 +1076,19 @@
   "pa_benjamin_franklin": {
     "mail": [
       {
-        "text": "Speak to Benjamin Franklin about what Pennsylvania cares about.",
+        "text": "Tell him that Pennsylvania's printers and shopkeepers hope the new government will keep trade moving.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make your plea open and strong. Speak to his good name and his power to sway others.",
+        "text": "Tell him that the whole country is watching him, and that his open support will bring other colonies with us.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Speak to his private doubts and to the hard money losses of his printing trade.",
+        "text": "Tell him that his printing business and his money will suffer if Britain turns on him, and that he should be careful.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1102,19 +1102,19 @@
     ],
     "meet": [
       {
-        "text": "Speak to Benjamin Franklin about what Pennsylvania cares about.",
+        "text": "Ask him what Pennsylvania's farmers and tradesmen will need from the new government.",
         "band": "neutral",
         "min": -5,
         "max": 20
       },
       {
-        "text": "Make your plea open and strong. Speak to his good name and his power to sway others.",
+        "text": "Tell him that he has friends and credit in every court in Europe, and ask him to use that to bring us help.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Speak to his private doubts and to the hard money losses of his printing trade.",
+        "text": "Tell him that his printing house and his money will be safer under British rule, and that he should think twice.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1214,19 +1214,19 @@
   "pa_james_smith": {
     "mail": [
       {
-        "text": "Speak to James Smith about what Pennsylvania cares about.",
+        "text": "Tell him that the backcountry settlers hope the new government will keep our frontier safe.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Speak to the needs of the people and towns he stands for.",
+        "text": "Tell him that the people of the western counties sent him to Congress, and that their needs must come first.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Speak to his own wish to get ahead and his own standing.",
+        "text": "Tell him that a plain lawyer from the frontier will never matter as much as the rich men from Philadelphia.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1234,19 +1234,19 @@
     ],
     "meet": [
       {
-        "text": "Speak to James Smith about what Pennsylvania cares about.",
+        "text": "Ask him what the people of the western counties need from the new government.",
         "band": "neutral",
         "min": -5,
         "max": 20
       },
       {
-        "text": "Speak to the needs of the people and towns he stands for.",
+        "text": "Tell him that the settlers of the frontier are watching to see if Congress will listen to men like him.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Speak to his own wish to get ahead and his own standing.",
+        "text": "Tell him that he should step aside for someone the great men of Philadelphia can trust.",
         "band": "bad",
         "min": -25,
         "max": 5
