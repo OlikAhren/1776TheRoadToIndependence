@@ -49,7 +49,11 @@ const DelegatePanel: React.FC = () => {
   const [selectedAngle, setSelectedAngle] = React.useState(0)
   const [approachPrompt, setApproachPrompt] = React.useState<{ kind: 'mail' | 'meet'; delegateId: string } | null>(null)
   const [approachChoice, setApproachChoice] = React.useState<number | null>(null)
-  React.useEffect(() => { setApproachPrompt(null); setApproachChoice(null) }, [selectedDelegate])
+  // The order the options are SHOWN in, as indices into the option list. The list is
+  // shuffled every time the prompt opens so the good/bad answers are not always in the
+  // same top-to-bottom position - otherwise a player learns to click the middle button.
+  const [approachOrder, setApproachOrder] = React.useState<number[]>([])
+  React.useEffect(() => { setApproachPrompt(null); setApproachChoice(null); setApproachOrder([]) }, [selectedDelegate])
   const approachTable = delegateApproaches as unknown as Record<string, { tell: string; good: { text: string }; bad: { text: string } }>
   const currentColonyName = colonies.find(c => c.id === effectiveColonyId)?.name || ''
 
@@ -297,16 +301,38 @@ const DelegatePanel: React.FC = () => {
     const fromFile = perDelegateOptions?.[kind]
     return fromFile && fromFile.length > 0 ? fromFile : fallbackOptions(kind)
   }
+  // The options in the order they are shown: the shuffled order when the prompt is open,
+  // the natural order otherwise (so the list is never rendered empty).
+  const orderedOptions = (kind: 'mail' | 'meet') => {
+    const opts = optionsFor(kind)
+    const order = approachOrder.length === opts.length
+      ? approachOrder
+      : opts.map((_, i) => i)
+    return order.map(i => ({ ...opts[i], index: i }))
+  }
   const approachLine = (opt: ApproachOption | undefined) => {
     if (!opt) return ''
     let line = `Approach: ${opt.text}\n`
     if (opt.band === 'legend' && bespokeInfo) line += `Explanation: ${bespokeInfo.explanation}\n`
     return line
   }
+  // Fisher-Yates shuffle of [0, 1, ... n-1].
+  const shuffledIndices = (n: number): number[] => {
+    const idx = Array.from({ length: n }, (_, i) => i)
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[idx[i], idx[j]] = [idx[j], idx[i]]
+    }
+    return idx
+  }
   const openApproach = (kind: 'mail' | 'meet') => {
     const opts = optionsFor(kind)
     if (opts.length === 0) { if (kind === 'mail') runMail(undefined); else runMeet(undefined); return }
-    setApproachChoice(0)
+    setApproachOrder(shuffledIndices(opts.length))
+    // The neutral option stays pre-selected wherever it lands, so sending without reading
+    // still gives the neutral outcome (as before). Only the position on screen changes.
+    const neutralIdx = opts.findIndex(o => o.band === 'neutral')
+    setApproachChoice(neutralIdx >= 0 ? neutralIdx : 0)
     setApproachPrompt({ kind, delegateId: delegate.id })
   }
   const runMail = (approach: ApproachOption | undefined) => {
@@ -606,9 +632,9 @@ const DelegatePanel: React.FC = () => {
                 </div>
               )}
               <div role="radiogroup" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {optionsFor(approachPrompt.kind).map((o, oi) => (
-                  <label key={oi} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontSize: '14px', lineHeight: 1.4 }}>
-                    <input type="radio" name="delegate-approach" checked={approachChoice === oi} onChange={() => setApproachChoice(oi)} style={{ marginTop: '3px' }} />
+                {orderedOptions(approachPrompt.kind).map(o => (
+                  <label key={o.index} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontSize: '14px', lineHeight: 1.4 }}>
+                    <input type="radio" name="delegate-approach" checked={approachChoice === o.index} onChange={() => setApproachChoice(o.index)} style={{ marginTop: '3px' }} />
                     <span>{o.text}</span>
                   </label>
                 ))}
