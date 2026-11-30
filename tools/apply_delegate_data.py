@@ -10,22 +10,36 @@ import json, pathlib, re, sys, shutil, datetime
 proj = pathlib.Path(__file__).resolve().parent.parent
 DATA = proj / 'sources/src/data'
 
+# Section markers and colony headings are not fields.
+SECTION_LINE = re.compile(r'^(=+|COLONY: .+)$')
+
 def parse(path: pathlib.Path):
     blocks = {}
     cur = None
+    last_key = None
     for raw in path.read_text().splitlines():
         line = raw.rstrip('\n')
         m = re.match(r'^--- DELEGATE: (.+?) ---$', line)
         if m:
             cur = {'__name__': m.group(1), 'fields': {}}
             blocks[cur['__name__']] = cur
+            last_key = None
             continue
         if cur is None:
             continue
-        if ': ' not in line:
+        if not line.strip():
             continue
-        key, _, val = line.partition(': ')
-        cur['fields'][key] = val
+        if SECTION_LINE.match(line.strip()):
+            continue
+        if ': ' in line:
+            key, _, val = line.partition(': ')
+            cur['fields'][key] = val
+            last_key = key
+            continue
+        # A continuation line: the field above was wrapped by the editor. Keep it with
+        # the field it belongs to instead of dropping it.
+        if last_key is not None:
+            cur['fields'][last_key] = cur['fields'][last_key] + ' ' + line.strip()
     return blocks
 
 
