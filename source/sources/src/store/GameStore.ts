@@ -7,10 +7,10 @@ import debateAnglesData from '../data/debateAngles.json'
 import delegateBespokeApproaches from '../data/delegateBespokeApproaches.json'
 import supportBaselineOld from '../data/supportBaselineOld.json'
 
-// Previous starting support values for the delegates the owner revised. Used by the save
-// migration: a saved delegate still sitting on its old baseline gets moved to the new one,
-// while a delegate the player already worked on keeps its progress.
-const SUPPORT_BASELINE_OLD = supportBaselineOld as unknown as Record<string, number>
+// Every starting support value a delegate has had, oldest first. Used by the save migration:
+// a saved delegate still sitting on one of its old baselines is moved to the current one, while
+// a delegate the player already worked on keeps the progress they made.
+const SUPPORT_BASELINE_HISTORY = supportBaselineOld as unknown as Record<string, number[]>
 
 // ---- Approach bands (TUNE HERE) -------------------------------------------------------
 // Support-roll range [min, max] (inclusive) per action. Four bands, all sharing the neutral shape:
@@ -839,11 +839,13 @@ export const useGameStore = create<GameState & GameActions>()(
             if (!d) return d
             let n = d
             if (n.id === 'ma_john_hancock') n = { ...n, committeeOfFive: false, continentalCongressPresident: true }
-            // Refresh a delegate that is still on its old starting value; leave any delegate the
-            // player has already moved (support differs from the old baseline) untouched.
-            const oldBase = SUPPORT_BASELINE_OLD[n.id]
+            // Refresh a delegate that is still on one of its old starting values; leave any
+            // delegate the player has already moved (support differs from every baseline)
+            // untouched. The baseline list holds the values a save could carry from an earlier
+            // balance pass, so a match means the delegate was never touched by play.
+            const baselines = SUPPORT_BASELINE_HISTORY[n.id]
             const newBase = initialDelegates.find(x => x.id === n.id)?.supportLevel
-            if (oldBase !== undefined && newBase !== undefined && newBase !== oldBase && n.supportLevel === oldBase) {
+            if (baselines && newBase !== undefined && baselines.includes(n.supportLevel) && newBase !== n.supportLevel) {
               n = { ...n, supportLevel: newBase }
             }
             return isProtectedDelegate(n) ? { ...n, supportLevel: 100 } : n

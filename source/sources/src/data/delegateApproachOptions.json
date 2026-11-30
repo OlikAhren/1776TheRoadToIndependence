@@ -2,19 +2,19 @@
   "nh_josiah_bartlett": {
     "mail": [
       {
-        "text": "Appeal to Josiah Bartlett's New Hampshire values.",
+        "text": "Maintain that New Hampshire must preserve its lumber trade and ensure that its farmers and merchants have access to prosperous markets.",
         "band": "neutral",
-        "min": -1,
-        "max": 5
+        "min": -2,
+        "max": 4
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Suggest that no royal governor should possess the authority to dismiss an elected assembly due to members' disagreeing with him.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Suggest that if Parliament agree to repeal its most objectionable taxes and restore former privileges, New Hampshire ought to accept the return of royal government.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -22,19 +22,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Josiah Bartlett's New Hampshire values.",
+        "text": "Maintain Congress should ensure that the language of the Declaration is sufficiently clear that it cannot be misunderstood when read aloud in our smaller towns.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Suggest Bartlett understands better than most the hardships borne by ordinary families and we must concern ourselves with their welfare rather than the interests of distant officials who have never set foot in their towns.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Mention New Hampshire would benefit from allowing Massachusetts and Virginia to determine the principal terms of independence.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -44,19 +44,19 @@
   "nh_william_whipple": {
     "mail": [
       {
-        "text": "Appeal to William Whipple's New Hampshire values.",
+        "text": "Congress should consider establishing uniform weights and measures throughout the thirteen colonies to prevent disputes between merchants.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Suggest that merchants of Portsmouth should be free to conduct commerce with whatever nations offer them favorable terms and that Parliament ought not determine where an American merchant may sell his cargo or purchase his supplies.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Mention that the commercial interests of northern seaports should remain subordinate to those of our great agricultural colonies.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -64,19 +64,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to William Whipple's New Hampshire values.",
+        "text": "Suggest that having copies of the Declaration printed in every colony so that citizens may examine its language for themselves.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Maintain that Declaring Independence without a sound plan for financing our new government would be a grave mistake, and that each colony must bear a reasonable share of the expense, and Congress must honor its financial obligations.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "State that merchants who suffer financial ruin during our separation from Britain should expect little consideration from Congress. Their commercial losses are a private concern, not a public responsibility.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -86,19 +86,19 @@
   "nh_matthew_thornton": {
     "mail": [
       {
-        "text": "Appeal to Matthew Thornton's New Hampshire values.",
+        "text": "Suggest that Congress ought to encourage commerce between the colonies so that the farmers of New Hampshire may find dependable markets for their produce.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Mention that New Hampshire has already demonstrated that a people may govern themselves without a royal governor and other colonies should follow your example to establish governments founded upon the consent of their inhabitants.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Maintain that the establishment of constitutions and permanent civil governments should be postponed until our dispute with Britain is concluded.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -106,19 +106,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Matthew Thornton's New Hampshire values.",
+        "text": "Suggest every township establish a proper school so that the children of farmers might receive the same instruction as the children of prosperous merchants.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "State that our independence must not mean the abandonment of law. A farmer in Londonderry must be as secure in his property and his right to a fair hearing under an American government as under any king.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Mention that until independence is secured, there is little need for elected assemblies or regular courts.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -182,54 +182,42 @@
   "ma_samuel_adams": {
     "mail": [
       {
-        "text": "Appeal to Samuel Adams's Massachusetts values.",
+        "text": "Suggest that following independence, Congress should appoint commissioners to settle disputed boundaries between neighboring colonies, lest such disagreements become a source of future discord.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Mention that our liberties are not gifts bestowed upon us by Parliament or the Crown. They belong to us by nature, and no distant legislature possesses the rightful authority to take them away.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Say that if Parliament were to retain only a modest tax upon tea while repealing its other objectionable measures, surely such a small expense would be a reasonable price for restoring harmony with Britain.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the plain-spoken patriot who answers the Crown with the voice of the people.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Samuel Adams's Massachusetts values.",
+        "text": "Say that once our present troubles have concluded, I hope the colonies will improve their roads and bridges so that travel between Boston and the southern colonies may become less burdensome.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Maintain that Independence must be the undertaking of the people themselves, not merely an agreement among gentlemen assembled in Philadelphia. The inhabitants of every township should have a voice in determining the government under which they shall live.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Suggest that the common tradesman and laborer have neither the education nor the leisure necessary to concern themselves with affairs of government. Political decisions are best entrusted to gentlemen of substantial property and distinguished families.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the plain-spoken patriot who answers the Crown with the voice of the people.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
@@ -278,19 +266,19 @@
   "ma_elbridge_gerry": {
     "mail": [
       {
-        "text": "Appeal to Elbridge Gerry's Massachusetts values.",
+        "text": "Suggest that Congress should adopt a common seal and other distinguishing emblems by which foreign nations may recognize our united colonies.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Mention that fishermen of Marblehead should not require Parliament's permission to earn their livelihood and be free to sell the fruits of their labor in whatever foreign markets will receive them.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Congress should possess the authority to levy taxes and enact laws without consulting the individual colonial assemblies because a government restrained by thirteen separate legislatures cannot govern efficiently.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -298,19 +286,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Elbridge Gerry's Massachusetts values.",
+        "text": "Suggest that Congress should alternate its meeting place among the colonies so that no single city bears the expense of accommodating its delegates indefinitely.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Mention that when Boston's harbor was closed, the generosity of neighboring colonies sustained its inhabitants. Independence should make that spirit of mutual obligation a permanent bond between our thirteen colonies.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Maintain that if Parliament were to restore the commercial privileges of Massachusetts, it's reasonable for Massachusetts to abandon its demands for independence, even if the grievances of other colonies remain unresolved.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -320,19 +308,19 @@
   "ma_robert_treat_paine": {
     "mail": [
       {
-        "text": "Appeal to Robert Treat Paine's Massachusetts values.",
+        "text": "Encourage the establishment of additional markets throughout Massachusetts allowing inland farmers and tradesmen greater opportunity to exchange their goods.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Mention that we petitioned His Majesty respectfully and sought reconciliation through every reasonable means. Having received rejection rather than relief, we may now declare independence with a clear conscience.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Maintain that Congress has wasted considerable time entertaining objections to independence and that delegates who continue to question the proposals before them should be denied further opportunity to debate.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -340,19 +328,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Robert Treat Paine's Massachusetts values.",
+        "text": "Suggest Massachusetts establish a society dedicated to the advancement of mathematics, astronomy, and natural philosophy.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Mention that the Declaration must present specific and demonstrable offenses committed by the Crown to establish our case before the judgment of mankind with the same care that an attorney presents his evidence before a court.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Say that it matters little whether every accusation against the Crown can be substantiated... and a declaration that inflames the passions of the common people will serve us better than one restrained by legal precision.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -362,19 +350,19 @@
   "ri_stephen_hopkins": {
     "mail": [
       {
-        "text": "Appeal to Stephen Hopkins's Rhode Island values.",
+        "text": "Welcome the establishment of a society in Providence devoted to astronomy, mathematics, and natural philosophy, where gentlemen might exchange their observations and discoveries.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Compliment that Rhode Island has long demonstrated that a people may wisely choose their own officers and administer their own affairs. Independence must preserve these privileges rather than transfer the authority of Parliament to another distant legislature.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Provide that if Parliament confines its taxes to the regulation of commerce rather than the direct taxation of our inhabitants, We believe Rhode Island might reasonably acknowledge its continued authority.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -382,19 +370,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Stephen Hopkins's Rhode Island values.",
+        "text": "Compliment that college at Providence is a most admirable undertaking. We hope that its library and faculty will continue to prosper despite our present political difficulties.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Propose that the thirteen colonies need not surrender their separate customs and institutions in order to become united. Let Congress attend to our common interests while each colony retains authority over its own domestic affairs.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Mention that the new republic would enjoy greater harmony if every colony established an official church and required its public officers to profess the doctrines of that church.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -404,19 +392,19 @@
   "ri_william_ellery": {
     "mail": [
       {
-        "text": "Appeal to William Ellery's Rhode Island values.",
+        "text": "Encourage the establishment of public libraries throughout our principal towns, allowing citizens of modest means to educate themselves in history, philosophy, and jurisprudence.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "State that no inhabitant of Rhode Island should be transported across the Atlantic to answer charges before a British court. Independence must secure the right of Americans to receive justice before their own courts and juries.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Proclaim that Congress should concentrate its commercial investments upon Boston, Philadelphia, and New York. Smaller ports such as Newport cannot reasonably expect the same consideration as our greater commercial cities.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -424,19 +412,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to William Ellery's Rhode Island values.",
+        "text": "Wish the gentlemen of Congress will preserve their private letters concerning these proceedings. Future historians may find our personal observations as valuable as the official journals.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "State that Rhode Island's decision to renounce allegiance to King George in May demonstrates that even our smallest colony may possess extraordinary political courage. Congress would do well to recognize the example your inhabitants have set for the others.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Proclaim that Rhode Island cannot expect to exercise the same influence in Congress as Virginia or Massachusetts. Representation ought to reflect the population and wealth of each colony rather than grant equal authority to all thirteen.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -500,19 +488,19 @@
   "ct_samuel_huntington": {
     "mail": [
       {
-        "text": "Appeal to Samuel Huntington's Connecticut values.",
+        "text": "Welcome the establishment of public collections of legal writings, so that young men of modest circumstances might study jurisprudence without undertaking the considerable expense of a university education.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer that our separation from Great Britain must be accomplished through the legitimate authority of our representative assemblies. Let our Declaration demonstrate that we seek government founded upon law and consent, rather than the abandonment of government itself.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "State that the inhabitants who remain sympathetic to the Crown should immediately forfeit their property. Our provincial assemblies ought not waste valuable time determining the individual circumstances of every accused Loyalist.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -520,19 +508,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Samuel Huntington's Connecticut values.",
+        "text": "Offer hope that our domestic manufacturers will eventually produce barrels, casks, and other useful articles in sufficient quantities that we need no longer depend upon their importation.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Declare that independence will accomplish little unless the thirteen colonies honor their promises to one another. Each must accept its fair share of our common expenses and responsibilities, lest the entire union suffer from the negligence of a few.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Proclaim that Congress has squandered enough time accommodating the objections of cautious gentlemen. Those unwilling to adopt our resolutions immediately should be publicly condemned, rather than afforded further opportunity to express their concerns.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -542,19 +530,19 @@
   "ct_william_williams": {
     "mail": [
       {
-        "text": "Appeal to William Williams's Connecticut values.",
+        "text": "Encourage every township to maintain accurate records of its births, marriages, property transfers, and public proceedings for the benefit of future generations.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "State that a merchant who promises to abstain from British imports must honor that obligation, even when his competitors refuse to do likewise. Our liberties cannot be preserved if private profit is continually placed above public promises.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Maintain that if Parliament offer favorable commercial terms to Connecticut's merchants, we see little objection to our colony abandoning its agreements with Massachusetts and the others. We must first attend to our own prosperity.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -562,19 +550,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to William Williams's Connecticut values.",
+        "text": "Welcome the establishment of additional grammar schools in Connecticut, particularly in those smaller townships whose inhabitants cannot readily afford to send their children to college.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Maintain that those of us entrusted with public office must be prepared to accept the same hardships we ask of our neighbors. Independence would rest upon a poor foundation indeed if its advocates demanded sacrifices from everyone but themselves.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Offer that gentlemen who devote themselves to the establishment of our new governments ought to receive preferential commercial privileges. Surely those who secure independence deserve opportunities to enlarge their private fortunes.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -584,19 +572,19 @@
   "ct_oliver_wolcott": {
     "mail": [
       {
-        "text": "Appeal to Oliver Wolcott's Connecticut values.",
+        "text": "Encourage him that Yale College should expand its instruction in medicine, so that the inhabitants of our smaller townships might enjoy the services of properly educated physicians.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "State that an independent America must demonstrate that its promises are worthy of confidence. Congress should honor its agreements with the Six Nations and cultivate peaceful relations founded upon mutual respect.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Maintain that upon independence, Connecticut should abandon its existing charter and replace its governmental institutions with those prescribed by Congress. Uniformity among the colonies would be preferable to preserving their peculiar traditions.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -604,19 +592,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Oliver Wolcott's Connecticut values.",
+        "text": "Propose that as our population increases, we believe Connecticut should periodically reconsider its county boundaries so that rural inhabitants need not travel excessive distances to conduct their public affairs.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Maintain that the authority of the Crown may disappear, but the necessity of justice shall remain. Our county courts must continue to protect inheritances, settle disputes, and preserve the rights of ordinary inhabitants throughout these uncertain times.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "State that gentlemen entrusted with important public responsibilities should not be required to account for every expenditure before their provincial assemblies. Such scrutiny only inconveniences officers of established reputation.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -626,19 +614,19 @@
   "ny_william_floyd": {
     "mail": [
       {
-        "text": "Appeal to William Floyd's New York values.",
+        "text": "Casually mention that w hope our provincial assemblies will eventually establish consistent standards for the maintenance of public roads connecting our smaller agricultural settlements.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Suggest that Independence must secure for the farmers of Long Island the freedom to sell their grain and livestock wherever favorable markets may be found. Their prosperity should no longer depend upon the commercial restrictions imposed by Parliament.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Propose that to meet the expenses of independence, Congress should impose extraordinary taxes upon extensive agricultural estates rather than burden the merchants whose commerce will be essential to our new nation.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -646,19 +634,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to William Floyd's New York values.",
+        "text": "Propose that whatever form our new governments assume, we hope the local congregations will continue their customary work of assisting impoverished families and maintaining the moral character of their communities.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Question that if the inhabitants of Long Island be compelled to abandon their homes, we would hope that Connecticut and the neighboring colonies would receive their families with generosity. Our declaration of union must carry obligations as well as promises of liberty.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Mention that the affairs of smaller townships would be managed more efficiently by officials appointed in New York City. Local trustees and assemblies have too often permitted provincial interests to obstruct important public measures.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -668,73 +656,61 @@
   "ny_philip_livingston": {
     "mail": [
       {
-        "text": "Appeal to Philip Livingston's New York values.",
+        "text": "Casually mention hope that our present disagreements with Britain will not interrupt the advancement of learning at King's College or diminish the resources available to our public libraries.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Maintain that an independent America must establish a reputation for honoring its debts and commercial obligations. Without confidence in our public credit, neither domestic merchants nor foreign trading partners will entrust us with their fortunes.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Suggest that where elected assemblies hesitate to endorse independence, public demonstrations and the intimidation of reluctant representatives may accomplish what reasonable debate has failed to achieve.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the New York statesman who holds the Congress together while the colonies decide.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Philip Livingston's New York values.",
+        "text": "Admire the charitable societies Livingston established in New York. Perhaps similar associations might be encouraged throughout the colonies to assist impoverished families and citizens who have fallen upon unfortunate circumstances.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Maintain that independence need not overturn every institution established under British government. Our merchants must retain the protection of lawful contracts, established courts, and secure property rights under our new constitutions.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Tell him that the ruin of New York's merchant houses would be a small price to pay for American liberty. Congress should concern itself with declaring independence rather than accommodating the financial anxieties of wealthy commercial families.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the New York statesman who holds the Congress together while the colonies decide.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
   "ny_francis_lewis": {
     "mail": [
       {
-        "text": "Appeal to Francis Lewis's New York values.",
+        "text": "Suggest that our colonies should establish their own institutions of higher learning, so that American families need not send their sons to Britain to receive a classical education.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Maintain that Independence would permit us to negotiate commercial treaties directly with foreign nations and the merchants of New York ought not remain dependent upon the trading privileges Parliament chooses to grant them.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Say that upon declaring independence, Congress should absolve American citizens of all outstanding debts owed to British merchants. Obligations incurred under royal government need not be honored under an American republic.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -742,19 +718,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Francis Lewis's New York values.",
+        "text": "Suggest that the colonies should welcome a more dependable postal service between our principal cities, allowing merchants and private citizens to conduct their correspondence with greater regularity.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Suggest that Congress must remember that the inhabitants of Long Island risk losing their homes and livelihoods on account of their allegiance to our cause. No colony should be left to bear such sacrifices without the assistance of its neighbors.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Tell him that he owes his allegiance to the American cause above all else and there's no reason why he should await authorization from New York's Provincial Congress before casting his vote for independence.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -764,19 +740,19 @@
   "ny_lewis_morris": {
     "mail": [
       {
-        "text": "Appeal to Lewis Morris's New York values.",
+        "text": "Encourage the establishment of agricultural societies throughout the colonies, where gentlemen might exchange knowledge concerning improved cultivation and the breeding of livestock.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "State that citizens whose homes, livestock, and livelihoods are sacrificed on account of their devotion to American liberty should not be abandoned. Our united colonies must accept some responsibility for restoring their fortunes.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Maintain that upon independence, Congress should consider dividing the great colonial estates into smaller properties. The existence of vast hereditary landholdings is incompatible with the equality upon which our republic must be founded.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -784,19 +760,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Lewis Morris's New York values.",
+        "text": "Suggest that our American colleges expand their instruction in history, philosophy, and agriculture, preparing young gentlemen for both public service and the management of their estates.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Maintain that it requires considerably more conviction to advocate independence in Westchester County than in Boston. Your constituents who favor liberty must know that their voices carry equal weight, even when surrounded by neighbors who remain faithful to the Crown.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Highlight the considerable attachment to the Crown among the inhabitants of Westchester County, and that perhaps New York should seek a separate accommodation with Britain while permitting the remaining colonies to pursue independence.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -806,19 +782,19 @@
   "nj_richard_stockton": {
     "mail": [
       {
-        "text": "Appeal to Richard Stockton's New Jersey values.",
+        "text": "Rumor that we have heard favorable accounts of the improvement of English breeds of horses and cattle upon American estates. I should be interested to learn whether similar endeavors at Morven have produced satisfactory results.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Assure that the Americans have repeatedly sought a constitutional arrangement by which they might govern their own affairs without renouncing their allegiance to His Majesty. Having received no satisfactory accommodation, we must now consider independence as the remaining means of preserving our liberties.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Urge that upon separating from Great Britain, we ought to abolish the entirety of English common law. No legal principle established under monarchical authority deserves preservation within an American republic.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -826,19 +802,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Richard Stockton's New Jersey values.",
+        "text": "Suggest the publication of poetry and classical literature within our colonies deserves greater encouragement. The literary accomplishments of American gentlemen and ladies are too frequently overlooked by our European counterparts.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Question whether such extraordinary consequence deserves the most deliberate examination. Let Congress hear the strongest arguments both for and against separation, so that its final determination may rest upon reason and judgment rather than temporary enthusiasm.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Suggest that the judges of our new governments ought to render decisions consistent with the wishes of the prevailing political party. Judicial independence is an unnecessary restraint upon the authority of a popular legislature.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -848,19 +824,19 @@
   "nj_john_witherspoon": {
     "mail": [
       {
-        "text": "Appeal to John Witherspoon's New Jersey values.",
+        "text": "Welcome the acquisition of additional volumes concerning natural philosophy, mathematics, and classical literature for the library of the College of New Jersey.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Suggest that the preservation of American liberty must depend upon the virtue of its inhabitants. In establishing governments independent of the Crown, we must encourage temperance, honesty, industry, and a sincere regard for our obligations to one another.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Propose that the ministers of our churches ought to confine themselves entirely to matters of salvation. Their profession affords them no particular understanding of civil government, and their participation in political affairs serves only to confuse the judgment of ordinary citizens.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -868,19 +844,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to John Witherspoon's New Jersey values.",
+        "text": "Appeal to the recent contributions of Scotland's philosophers to our understanding of moral sentiments and human nature deserve considerable attention. I should be interested to hear your opinion of the writings of Francis Hutcheson.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Maintain that no independent American government ought to grant one religious denomination authority over the consciences of all others. Let Presbyterians, Anglicans, Baptists, and other congregations conduct their worship without compulsory submission to a national ecclesiastical authority.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Suggest that once government has been placed in the hands of Americans, constitutional restraints upon our magistrates will scarcely be necessary. Men entrusted with public authority may naturally be expected to exercise their powers with honesty and benevolence.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -890,19 +866,19 @@
   "nj_francis_hopkinson": {
     "mail": [
       {
-        "text": "Appeal to Francis Hopkinson's New Jersey values.",
+        "text": "Welcome the publication of additional musical compositions in Philadelphia, particularly those suitable for instruction upon the harpsichord. Our young scholars would benefit considerably from greater exposure to the musical arts.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Suggest that should these colonies become independent, let us establish emblems, literature, and public traditions of our own. A people possessing the courage to govern themselves ought likewise to possess the imagination to distinguish themselves among the nations of the world.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Maintain that the affairs of government are far too serious to be entrusted to poets, musicians, and authors of humorous pamphlets. Such gentlemen ought to confine themselves to entertaining society rather than attempting to direct its political judgment.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -910,19 +886,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Francis Hopkinson's New Jersey values.",
+        "text": "Suggest that the American Philosophical Society would benefit greatly from additional instruments with which to conduct experiments concerning electricity, optics, and the natural sciences.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Maintain that should these colonies become independent, let us establish emblems, literature, and public traditions of our own. A people possessing the courage to govern themselves ought likewise to possess the imagination to distinguish themselves among the nations of the world.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Propose that should America obtain its political independence, its inhabitants will remain intellectually inferior to the cultivated societies of Europe. We ought to continue looking exclusively to England for our literature, scholarship, music, and artistic accomplishments.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -932,19 +908,19 @@
   "nj_john_hart": {
     "mail": [
       {
-        "text": "Appeal to John Hart's New Jersey values.",
+        "text": "Mention that we've heard favorable accounts of recent improvements to the construction of waterwheels and millstones. Their introduction into New Jersey might considerably reduce the expense of converting wheat into flour.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Maintain that the farmers of New Jersey ought to enjoy the fruits of their own industry without being subjected to taxes imposed by a distant Parliament. Independence must preserve their right to determine, through their own representatives, what portion of their harvest and earnings shall support the public government.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Suggest that the greater portion of our public expenses ought to be borne by the agricultural districts. The merchants of our coastal towns must be spared excessive taxation, for their commercial enterprises are of considerably greater importance to America's future prosperity.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -952,19 +928,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to John Hart's New Jersey values.",
+        "text": "Maintain the understanding that several farmers have enjoyed considerable success by alternating their fields between wheat and clover. I should be interested to learn whether such practices have proven equally beneficial upon the soils of Hopewell.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Suggest that the inhabitants of Hunterdon County understand their own necessities far better than any minister in London. Let our new government preserve the authority of local assemblies and magistrates to administer those affairs which most immediately concern their neighbors.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Push that the important affairs of an independent nation ought to be entrusted to gentlemen possessing a university education. However honest a farmer may be, his experience with crops and livestock scarcely qualifies him to determine questions of government.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -974,19 +950,19 @@
   "nj_abraham_clark": {
     "mail": [
       {
-        "text": "Appeal to Abraham Clark's New Jersey values.",
+        "text": "Suggest that the adoption of uniform surveying practices throughout New Jersey would considerably diminish disputes between neighboring landowners and improve the accuracy of our provincial records.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Ask what advantage shall independence bring to the common farmer if justice remains a privilege reserved for wealthy gentlemen? Our new governments must ensure that every honest citizen may obtain the protection of the law, regardless of the size of his estate.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Propose that the government of an independent America ought to be entrusted exclusively to gentlemen possessing considerable estates. Those of modest circumstances have neither the education nor the judgment necessary to participate meaningfully in public affairs.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -994,19 +970,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Abraham Clark's New Jersey values.",
+        "text": "Suggest that the youth of New Jersey would benefit greatly from instruction in arithmetic, geometry, and the measurement of land. Such practical knowledge would prove exceedingly useful throughout the province.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Propose that removing the authority of Parliament will accomplish little if our own legislators are permitted to exercise the same arbitrary powers. Let the liberties of the people be expressly written into our new constitutions, beyond the reach of ambitious magistrates.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Maintain that a farmer who cannot satisfy his creditors deserves little consideration from the government. The seizure of his estate and confinement of his person are necessary examples to those who would neglect their financial obligations.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1016,73 +992,61 @@
   "pa_robert_morris": {
     "mail": [
       {
-        "text": "Appeal to Robert Morris's Pennsylvania values.",
+        "text": "Express belief that the several colonies would benefit from adopting uniform weights and measures, thereby reducing misunderstandings between merchants conducting business across provincial boundaries.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Maintain that should America assume an independent station among nations, Congress must establish commercial agreements with foreign powers. Our merchants cannot be expected to maintain the prosperity of these colonies without reliable markets for their exports and dependable sources of imported goods.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "State that Congress need not trouble itself with questions of taxation, borrowing, or public revenue. Whenever our treasury finds itself deficient, additional quantities of paper currency may be issued to satisfy our obligations.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the merchant who staked his own fortune and his own credit on the Revolution.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Robert Morris's Pennsylvania values.",
+        "text": "State that Philadelphia's continued prosperity would be greatly assisted by the construction of additional wharves and warehouses along the Delaware River. Our present facilities may soon prove insufficient for the growing commerce of this province.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Mention that Honorable gentlemen may disagree upon the proper moment for independence without differing in their devotion to America. Whatever resolution Congress ultimately adopts, we must preserve the cooperation and confidence of those who have labored together for our common liberties.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Maintain that the fortunes accumulated by Philadelphia's wealthy merchants are evidence of their selfishness rather than their industry. Congress ought to regard private commercial interests with suspicion whenever they conflict with its demands upon the public.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the merchant who staked his own fortune and his own credit on the Revolution.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
   "pa_benjamin_rush": {
     "mail": [
       {
-        "text": "Appeal to Benjamin Rush's Pennsylvania values.",
+        "text": "Welcome the establishment of an American society of chemistry, through which physicians and natural philosophers might exchange their discoveries without relying upon European publications.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Ask how can we justly condemn Parliament for depriving Americans of their liberties while permitting the enslavement of our fellow men? Our Declaration should establish principles of natural liberty that extend beyond the circumstances of one's birth.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Suggest that Mr. Paine's pamphlet has encouraged ordinary laborers and tradesmen to concern themselves with political questions beyond their understanding. Such matters ought to remain exclusively in the hands of gentlemen of established standing.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1090,19 +1054,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Benjamin Rush's Pennsylvania values.",
+        "text": "State that our physicians would benefit greatly from an American medical journal in which they might record their observations and discuss the merits of recent European discoveries.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Maintain that a republic cannot long preserve its liberties among an ignorant population. Our independence must be accompanied by schools that cultivate knowledge, moral character, and an understanding of the duties of citizenship.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Propose that the care of impoverished inhabitants should not become a public responsibility. Physicians ought to devote their attention to those capable of compensating them, rather than burdening respectable citizens with the expense of charitable institutions.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1166,19 +1130,19 @@
   "pa_john_morton": {
     "mail": [
       {
-        "text": "Appeal to John Morton's Pennsylvania values.",
+        "text": "Suggest that Pennsylvania would benefit from a more complete survey of its agricultural lands, so that disputed boundaries might be settled without the considerable expense of proceedings before our county courts.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Suggest that disagreements with the British Crown must not become a perpetual disagreement among American neighbors. Independence should establish a government in which honest differences of political opinion need not destroy longstanding friendships or divide families.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Maintain that the farmers of Chester County cannot be expected to comprehend the greater political questions before Congress. Their objections to independence should carry little weight against the judgment of Philadelphia's more distinguished gentlemen.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1186,19 +1150,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to John Morton's Pennsylvania values.",
+        "text": "Suggest that the descendants of Pennsylvania's early Swedish and Finnish settlers have contributed greatly to the prosperity of this province. Their churches, agricultural traditions, and historical records deserve preservation.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer petitions and appeals to Parliament were not undertaken in vain, for they demonstrated our sincere desire for reconciliation. Should independence now prove necessary, let the world understand that separation was not our first preference.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Maintain that gentlemen who have hesitated to endorse independence ought to have their names published throughout Pennsylvania. Their neighbors should know which representatives have failed to demonstrate sufficient enthusiasm for the American cause.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1208,19 +1172,19 @@
   "pa_george_clymer": {
     "mail": [
       {
-        "text": "Appeal to George Clymer's Pennsylvania values.",
+        "text": "Express belief that Philadelphia's merchants would benefit from adopting consistent methods of bookkeeping, particularly in the recording of outstanding debts, inventories, and commercial partnerships.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "State that the credit of our Continental currency depends upon the confidence of our own citizens. Those merchants who possess substantial fortunes must demonstrate their faith in American institutions if they expect ordinary inhabitants to do likewise.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Pose that Parliament's commercial monopolies are not entirely unreasonable. If Britain were to reduce its duties upon imported goods, we might permit its favored companies to retain exclusive trading privileges within our colonies.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1228,19 +1192,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to George Clymer's Pennsylvania values.",
+        "text": "Suggest that Philadelphia possesses sufficient wealth and talent to establish an academy devoted to painting, sculpture, and the fine arts. Surely our inhabitants need not depend entirely upon Europe for their cultural refinement.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Express that declaring ourselves independent will not discharge our obligations to those who have extended credit to Congress. Our new government must honor its debts, maintain accurate accounts, and establish a reputation for financial integrity among the nations of the world.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Imply that Pennsylvania's new government should consist of a single legislative assembly possessing complete authority. Additional legislative chambers and constitutional restraints would merely obstruct the immediate wishes of the people.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1292,19 +1256,19 @@
   "pa_george_taylor": {
     "mail": [
       {
-        "text": "Appeal to George Taylor's Pennsylvania values.",
+        "text": "State the belief that Pennsylvania would benefit considerably from improving the roads connecting its inland settlements with Philadelphia, thereby reducing the expense of transporting agricultural produce and manufactured articles.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Suggest that Parliament has permitted Americans for too long to furnish Britain with raw materials while restricting our ability to manufacture finished goods. Independence must secure for our ironmasters and craftsmen the same commercial opportunities enjoyed by their British counterparts.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Maintain that our colonies are naturally suited to agriculture and the exportation of raw materials. We see little advantage in encouraging American manufacturers to compete with the more established industries of Great Britain.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1312,19 +1276,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to George Taylor's Pennsylvania values.",
+        "text": "Suggest that the inhabitants who have emigrated from Ireland have contributed considerably to Pennsylvania's prosperity. I hope their customs, music, and traditions will continue to enrich our communities for generations.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Maintain that Congress must honor its obligations to those American manufacturers who furnish goods upon its promises of payment. We cannot reasonably expect industrious citizens to support our new government if their honest contributions ultimately lead to their financial ruin.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Propose that the government of an independent America ought to remain in the hands of gentlemen born into respectable families. Former servants and common laborers, however prosperous they may become, are ill-suited to exercise political authority.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1334,19 +1298,19 @@
   "pa_james_wilson": {
     "mail": [
       {
-        "text": "Appeal to James Wilson's Pennsylvania values.",
+        "text": "Suggest that we have been considering the writings of the Scottish philosophers concerning human nature and moral sentiment. Their observations would make excellent subjects of discussion among the learned gentlemen of Philadelphia.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "State that no legislature can rightfully exercise authority over a people who have never consented to its jurisdiction. The inhabitants of America possess the natural right to establish governments of their own choosing, deriving their authority from the people themselves.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Maintain that a gentleman of superior education and judgment ought not concern himself excessively with the opinions of his constituents. Congress should declare independence regardless of whether the inhabitants of Pennsylvania have authorized their representatives to do so.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1354,19 +1318,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to James Wilson's Pennsylvania values.",
+        "text": "Welcome the establishment of a distinguished school of jurisprudence in Philadelphia, where American students might receive an education comparable to that offered by the universities of Scotland and England.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Propose that liberties do not exist merely because they were granted by an English monarch or recognized by an ancient charter. They belong to us by nature, and no act of Parliament can extinguish rights that Parliament itself did not create.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Suggest that those who remain attached to the British Crown have forfeited their claim to the protections of our laws. Any attorney who undertakes their defense should himself be regarded with suspicion.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1376,19 +1340,19 @@
   "pa_george_ross": {
     "mail": [
       {
-        "text": "Appeal to George Ross's Pennsylvania values.",
+        "text": "State the belief that Pennsylvania would benefit from adopting consistent procedures for recording wills, deeds, and commercial contracts throughout its several counties.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Propose that Parliament's continued interference in the affairs of our provincial assemblies has demonstrated the necessity of establishing our own sovereign governments. Pennsylvania must possess the authority to enact laws according to the needs and wishes of its inhabitants.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Push that no gentleman who formerly accepted an appointment under the Crown should be entrusted with authority in our new governments. His previous service must forever render his republican convictions suspect.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1396,19 +1360,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to George Ross's Pennsylvania values.",
+        "text": "Welcome the establishment of additional academies in Lancaster County, where young gentlemen might receive instruction in classical literature, rhetoric, and the principles of jurisprudence.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer that we must take care that the arbitrary authority we condemn in Parliament does not reappear within our own assemblies. Pennsylvania's new government ought to possess constitutional restraints sufficient to protect its inhabitants from abuses of legislative power.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Push that Pennsylvania would be better governed if its inhabitants were required to subscribe to prescribed religious doctrines before exercising political privileges. Diversity of religious opinion can only weaken the unity of our new republic.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1418,19 +1382,19 @@
   "de_caesar_rodney": {
     "mail": [
       {
-        "text": "Appeal to Caesar Rodney's Delaware values.",
+        "text": "Mention that we have received encouraging accounts concerning the prospects of this season's wheat harvest in the lower counties. May favorable weather continue long enough to reward the industry of Delaware's farmers.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Maintain that the inhabitants of New Castle, Kent, and Sussex possess every right to establish a government of their own choosing. Neither the proprietors of Pennsylvania nor the ministers of His Majesty ought to exercise authority over a people capable of directing their own affairs.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Say that the three lower counties possess neither the population nor the resources necessary to maintain a separate government. Their interests would be better served by permanently uniting their affairs with those of Pennsylvania and accepting its legislative authority.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1438,19 +1402,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Caesar Rodney's Delaware values.",
+        "text": "Mention the recording of land conveyances, wills, and other public instruments might benefit from greater uniformity among the three counties. Your experience in the administration of such affairs would undoubtedly prove valuable.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Appeal that the voice of Delaware ought to carry no less dignity in Congress than that of Virginia or Massachusetts. A union founded upon liberty must respect the political independence of its smallest members as faithfully as that of its greatest.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "State that a gentleman of substantial property ought never to inconvenience himself excessively for the sake of public office. The preservation of one's estate and private fortune is surely of greater consequence than attendance upon legislative proceedings.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1460,19 +1424,19 @@
   "de_george_read": {
     "mail": [
       {
-        "text": "Appeal to George Read's Delaware values.",
+        "text": "Suggest that the merchants of New Castle would derive considerable benefit from improvements to the wharves and warehouses situated along the Delaware River. Such enterprises might encourage greater commerce between the lower counties and Philadelphia.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Assure him that should independence become unavoidable, we need not abandon those principles of English jurisprudence which have long protected our liberties. Let our new governments preserve the courts, lawful contracts, and established protections of private property upon which civil society depends.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "The inhabitants of Delaware who remain attached to the Crown deserve no consideration from their congressional representatives. Their objections ought to be disregarded entirely, lest their excessive caution obstruct the wishes of the more determined colonies.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1480,19 +1444,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to George Read's Delaware values.",
+        "text": "Mention the instruction afforded by the Reverend Francis Alison has produced many gentlemen of considerable learning. I should be interested to hear your recollections of his academy and your opinion concerning the establishment of similar institutions in Delaware.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Maintain that before dissolving our allegiance to the Crown, we ought to consider what lawful authority shall succeed it. Let us establish responsible governments, settle the obligations of the several colonies, and ensure that independence produces neither disorder nor the destruction of civil liberties.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Any delegate who votes against independence ought to be permanently excluded from the government established thereafter. Those who question the judgment of Congress today cannot be entrusted with the administration of American affairs tomorrow.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1502,19 +1466,19 @@
   "de_thomas_mckean": {
     "mail": [
       {
-        "text": "Appeal to Thomas McKean's Delaware values.",
+        "text": "State that the publication of a revised collection of Delaware's statutes would provide considerable assistance to attorneys and magistrates throughout the three counties. Your previous undertaking with Mr. Rodney provides an admirable precedent for such an enterprise.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Suggest that the authority of a colony within Congress ought not be determined by the extent of its territory, the number of its inhabitants, or the wealth of its merchants. Delaware possesses the same natural right to govern itself as Virginia or Pennsylvania.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Maintain that assemblies of America derive their authority entirely from the indulgence of Parliament. Whatever liberties their inhabitants presently enjoy may therefore be altered or withdrawn whenever the legislature at Westminster considers such measures expedient.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1522,19 +1486,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Thomas McKean's Delaware values.",
+        "text": "Suggest that the administration of our provincial loan offices presents several difficulties concerning the valuation of property and the security required of borrowers. I should be interested to hear your observations upon these arrangements.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Propose that our authority to establish independent governments proceeds from the consent of the inhabitants themselves, not from any permission granted by the Crown. Let our conventions establish constitutions under which public officers derive their authority from the people and remain accountable to the law.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Suggest that a gentleman who has established his residence in Philadelphia can scarcely claim to understand the interests of Delaware's inhabitants. Perhaps the three lower counties ought to entrust their representation to men who have sufficient attachment to the province to reside within its boundaries.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1544,73 +1508,61 @@
   "md_samuel_chase": {
     "mail": [
       {
-        "text": "Appeal to Samuel Chase's Maryland values.",
+        "text": "Suggest young gentlemen studying jurisprudence in Annapolis would benefit considerably from access to a more extensive collection of legal commentaries and published judicial decisions. Perhaps a society of practicing attorneys might establish such a library.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Maintain that Maryland's present instructions to its delegates no longer reflect the extraordinary circumstances in which America finds herself. Let the inhabitants of our counties petition their convention to reconsider these restrictions and authorize their representatives to concur with the other colonies in declaring independence.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Tell him that the authority of Lord Baltimore's proprietary government has served Maryland exceedingly well. Our elected assembly ought to concern itself with local expenditures and regulations rather than presume to challenge the constitutional authority of our proprietor and his appointed governor.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the patriot who would not be moved by the Governor's threats.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Samuel Chase's Maryland values.",
+        "text": "Recall that recent travels through Canada must have afforded you considerable opportunity to observe the customs, language, and commercial arrangements of its inhabitants. We should be particularly interested in hearing your impressions of Montreal.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Ask what assurance have we that Parliament shall respect our liberties tomorrow when it continues to assert the authority to disregard them today? A reconciliation founded upon mere promises, without an acknowledgment of our constitutional rights, would leave America exposed to the very grievances that occasioned this dispute.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Blurt out that the farmers, tradesmen, and shopkeepers of Maryland possess neither the education nor the experience necessary to advise their government upon independence. Such extraordinary questions ought to remain exclusively within the deliberations of our most distinguished families.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the patriot who would not be moved by the Governor's threats.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
   "md_william_paca": {
     "mail": [
       {
-        "text": "Appeal to William Paca's Maryland values.",
+        "text": "Suggest the gentlemen of Annapolis might derive considerable benefit from exchanging specimens of ornamental plants, fruit trees, and imported shrubs. Such an undertaking would contribute greatly to our knowledge of horticulture.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Speak that no citizen of an independent Maryland ought to be compelled to maintain the clergy of a church to which he does not belong. The contributions necessary for the support of religious institutions should arise from conscience and voluntary obligation rather than legislative compulsion.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Appeal that the executive officers of our new governments ought to possess the authority to determine their own official fees without interference from the elected assemblies. Such matters are best entrusted to gentlemen familiar with the expenses of administering government.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1618,19 +1570,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to William Paca's Maryland values.",
+        "text": "Suggest that the recent improvements to the residences and gardens of Annapolis have given the town a distinction seldom encountered elsewhere in America. I should be interested to hear your opinion concerning the merits of Georgian architecture.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Mention that in forming our new governments, we ought to enumerate those liberties which no magistrate or legislature may infringe. The rights of conscience, trial by jury, and security of one's property must rest upon constitutional guarantees rather than the temporary goodwill of those entrusted with authority.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Maintain that upon declaring independence, the several colonies ought to surrender their legislative authority to a single continental government. Thirteen independent assemblies shall only obstruct those measures which Congress considers necessary for the general welfare.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1640,19 +1592,19 @@
   "md_thomas_stone": {
     "mail": [
       {
-        "text": "Appeal to Thomas Stone's Maryland values.",
+        "text": "Suggest the establishment of more regular correspondence between the counties of Maryland would considerably improve their knowledge of provincial affairs and diminish the uncertainty occasioned by contradictory reports.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Suggest that no reasonable gentleman desires separation merely for its own sake. Yet if His Majesty refuses every honorable accommodation that would secure our constitutional liberties, independence may become the only means by which a just and lasting peace can ultimately be established.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Push that a gentleman who continues to entertain hopes of reconciliation with Great Britain demonstrates an insufficient devotion to American liberty. Such men deserve neither the confidence of their constituents nor a place within our Continental Congress.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1660,19 +1612,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Thomas Stone's Maryland values.",
+        "text": "Suggest that the cultivation of wheat upon the lands of southern Maryland might provide a useful supplement to the uncertain profits of tobacco. I should be interested to hear whether the soils surrounding your estate are particularly suited to such endeavors.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer that before declaring ourselves independent, we ought to obtain the concurrence of every colony. A declaration supported by thirteen united provinces shall possess considerably greater legitimacy and permanence than one adopted amidst resentment, division, and uncertainty.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Pose that for us to declare our independence immediately and concern ourselves with the formation of governments, the settlement of disputes between colonies, and the preservation of public credit at some later occasion. Such considerations ought not delay our separation for a single hour.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1682,73 +1634,61 @@
   "md_charles_carroll": {
     "mail": [
       {
-        "text": "Appeal to Charles Carroll's Maryland values.",
+        "text": "Suggest the establishment of additional academies in Maryland, offering instruction in Latin, French, classical literature, and jurisprudence, would diminish the necessity of sending our young scholars abroad for their education.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Maintain that the civil privileges of an American citizen ought not depend upon the church in which he worships. A gentleman's fitness for public office should be determined by his character, abilities, and devotion to his country rather than by his religious denomination.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Suggest that although Roman Catholics may be permitted to practice their religion privately, the legislature of an independent Maryland ought to remain exclusively Protestant. The toleration of religious worship need not extend to the possession of political authority.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the man whose standing makes his assent worth having.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Charles Carroll's Maryland values.",
+        "text": "Suggest that Maryland's dependence upon tobacco leaves many of its estates vulnerable to fluctuations in foreign markets. I should be interested to hear your judgment concerning the cultivation of wheat and other commodities upon our agricultural lands.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Maintain that a governor who may enrich his officers by imposing fees without the consent of the elected assembly possesses an authority scarcely distinguishable from arbitrary taxation. Our independence must establish beyond dispute the exclusive right of the people's representatives to levy public revenue.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Allege that Parliament's toleration of the Roman Catholic religion in Quebec is among its most objectionable policies. An independent America ought to reverse such indulgences rather than extend similar privileges throughout the colonies.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the man whose standing makes his assent worth having.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
   "va_george_wythe": {
     "mail": [
       {
-        "text": "Appeal to George Wythe's Virginia values.",
+        "text": "Suggest that the establishment of a public collection of legal and classical works in Williamsburg would provide considerable advantages to young gentlemen pursuing their education. Such a collection might include the writings of Cicero, Locke, and the celebrated authorities of English jurisprudence.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Maintain that a sovereign nor an elected assembly possesses a rightful authority superior to the fundamental liberties of the people. Let our independence establish a constitution under which the magistrate and the ordinary citizen shall alike remain subject to the law.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "State that the judges of our newly established governments ought to render their decisions according to the immediate wishes of the legislative assembly. No magistrate should possess the authority to question an enactment approved by the representatives of the people.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1756,19 +1696,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to George Wythe's Virginia values.",
+        "text": "Mention that we have often wondered whether the study of Greek and Latin ought to occupy a more prominent place in the education of American youth. Do you consider the original writings of the ancient philosophers indispensable to the proper instruction of a gentleman?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Suggest that it would be insufficient merely to remove the name of His Majesty from our public instruments whilst retaining every injustice accumulated under his government. Let us examine the laws of Virginia individually, preserving those consistent with liberty and abolishing those founded upon arbitrary privilege.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Propose that the administration of justice and the higher offices of government ought to remain the peculiar distinction of gentlemen born into established families. An individual's learning, integrity, or industry can scarcely compensate for the absence of respectable ancestry.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1778,54 +1718,42 @@
   "va_richard_henry_lee": {
     "mail": [
       {
-        "text": "Appeal to Richard Henry Lee's Virginia values.",
+        "text": "Note the irregular conveyance of correspondence between Virginia's counties has occasioned considerable inconvenience to merchants and private gentlemen alike. Might a more dependable system of provincial posts improve the ordinary affairs of our inhabitants?",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Mention the time has passed when petitions to His Majesty might secure the liberties of America. Our assemblies must derive their authority from their own inhabitants, and no political connection with Great Britain ought to diminish their rightful independence.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Maintain that Congress ought to withdraw its resolution for independence and submit another humble petition to His Majesty. If we demonstrate sufficient patience and obedience, Parliament may eventually be persuaded to restore our former privileges.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the orator who first moved the Congress toward declaring the colonies free.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Richard Henry Lee's Virginia values.",
+        "text": "State that having received part of your education in England, you must have observed considerable differences between the instruction offered there and that available to Virginia's youth. What subjects do you consider most deserving of attention in our provincial academies?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Appeal that as long as America remains politically subordinate to Great Britain, the courts of Europe may regard our grievances as merely domestic disputes. Independent states, however, may enter into treaties of commerce and friendship upon their own authority.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Propose that upon obtaining independence, Congress ought to assume supreme authority over the internal affairs of every state. The separate legislatures of Virginia and the other colonies would serve little useful purpose under a properly constituted continental government.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the orator who first moved the Congress toward declaring the colonies free.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
@@ -1886,19 +1814,19 @@
   "va_benjamin_harrison": {
     "mail": [
       {
-        "text": "Appeal to Benjamin Harrison's Virginia values.",
+        "text": "Suggest that the breeding of superior horses throughout Virginia might be considerably advanced through the exchange of suitable English bloodlines among the gentlemen of the James River. Such improvements would benefit both agriculture and ordinary transportation.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Maintain that the prosperity of Virginia ought no longer to depend upon the favor of British merchants or the restrictions of Parliament. Independence would permit our agricultural produce to enter foreign markets upon terms advantageous to our own inhabitants.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Suggest that the gentlemen who have occupied seats in Virginia's House of Burgesses for so many years are too accustomed to the privileges of office to be entrusted with the formation of a new government. Their experience is an impediment rather than an advantage to American liberty.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -1906,19 +1834,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Benjamin Harrison's Virginia values.",
+        "text": "State that the abundance of suitable timber along the James River presents considerable advantages to those engaged in the construction of merchant vessels. I should be interested to hear your opinion upon the commercial prospects of Virginia's shipyards.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Profess that Congress concern itself with those affairs common to all America, whilst the legislature of Virginia retains authority over its internal commerce, taxation, courts, and civil administration. We must not exchange the distant authority of Westminster for an equally distant authority in Philadelphia.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Maintain that there is little advantage in permitting every delegation to examine and amend the proposed declaration. Mr. Jefferson's composition ought to be accepted without alteration, and those gentlemen who raise objections should be denied further opportunity to debate.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -1928,73 +1856,61 @@
   "va_thomas_nelson": {
     "mail": [
       {
-        "text": "Appeal to Thomas Nelson Jr.'s Virginia values.",
+        "text": "Mention that the merchants of Yorktown might derive considerable advantage from improvements to the public warehouses and wharves along the York River. Such conveniences would diminish the expense of storing and transporting our agricultural produce.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Recall that the convention of Virginia has expressed the wishes of its inhabitants with admirable resolution. Congress ought now to honor the confidence placed in its representatives by formally declaring that these colonies possess the authority to govern themselves.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "State that the preservation of profitable arrangements with British merchants ought to take precedence over our present disputes concerning parliamentary authority. Political liberties are of little consequence if their pursuit threatens the fortunes of Virginia's principal families.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the colonel who carries his county's militia and Virginia's cause alike.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Thomas Nelson Jr.'s Virginia values.",
+        "text": "Note, having received your education in England, you are well acquainted with the advantages afforded by its learned institutions. Do you suppose Virginia might eventually establish academies of sufficient merit that our sons need not cross the Atlantic to complete their studies?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Offer that the burden of establishing an independent government ought not fall chiefly upon those inhabitants possessing the fewest means. Gentlemen of substantial fortunes should contribute according to their circumstances, demonstrating that public liberty is an obligation shared by every station of society.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Mention that the distinguished families of Virginia have contributed sufficiently to the province through generations of public service. Their estates ought therefore to be exempted from extraordinary public assessments, leaving such expenses to be distributed among the ordinary inhabitants.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the colonel who carries his county's militia and Virginia's cause alike.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
   "va_francis_lightfoot_lee": {
     "mail": [
       {
-        "text": "Appeal to Francis Lightfoot Lee's Virginia values.",
+        "text": "Mention that we have heard favorable accounts of the improvements undertaken upon your estate at Menokin. The introduction of additional crops and improvements to the management of agricultural lands might provide considerable advantages to the gentlemen of Richmond County.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Suggest that the liberties of Virginia cannot long remain secure unless the several colonies establish firm and lasting obligations to one another. Independence must be accompanied by a confederation founded upon mutual confidence, whereby the interests of each province may be protected through the united efforts of all.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "State that a gentleman who seldom rises to address Congress can scarcely be regarded as contributing meaningfully to the American cause. Those who lack the inclination to distinguish themselves in public debate ought to surrender their seats to men of greater ambition.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2002,19 +1918,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Francis Lightfoot Lee's Virginia values.",
+        "text": "Appeal that the inhabitants of our more distant settlements frequently encounter considerable inconvenience in attending county courts. Having served as a magistrate in both Loudoun and Richmond counties, what improvements would you suggest for the administration of such local affairs?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Maintain that our separation from Great Britain must secure more than the mere recognition of our political independence. Americans must also possess the liberty to pursue their fisheries, conduct commerce upon their rivers, and enjoy access to those markets upon which their future prosperity shall depend.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Suggest that there appears little necessity in consulting you separately upon the question of independence, Mr. Lee. Your brother Richard Henry has already acquainted Congress with his sentiments, and I presume that your own opinions differ little from whatever he instructs you to believe.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2024,19 +1940,19 @@
   "va_carter_braxton": {
     "mail": [
       {
-        "text": "Appeal to Carter Braxton's Virginia values.",
+        "text": "Declare that a more consistent method of inspecting and grading tobacco at Virginia's public warehouses might considerably improve the reputation of our produce in foreign markets. Your experience in the tobacco trade would undoubtedly prove useful in considering such improvements.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Uphold that whatever political separation may occur between America and Great Britain, our new governments must preserve the sanctity of lawful contracts. The confidence of foreign merchants and creditors shall be indispensable to the future prosperity of an independent Virginia.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Demand that upon declaring independence, Virginia ought to cancel all outstanding obligations owed to British merchants. The political misfortunes of those creditors are of little concern to Americans, and no consideration need be given to the future reputation of our commerce.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2044,19 +1960,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Carter Braxton's Virginia values.",
+        "text": "Question his observed differences between European manufactures and those of our own colonies during his travels. Which American industries do you suppose possess the greatest prospects for improvement?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Propose that the mere election of our rulers shall not render their authority incapable of abuse. An independent Virginia must establish institutions capable of restraining the temporary passions of the electorate whilst preserving the liberties of its inhabitants under impartial laws.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Express that his connection to gentlemen formerly entrusted with the collection of His Majesty's revenues gives considerable reason to question your attachment to America. Perhaps Congress would be better served by representatives whose families possess fewer connections to the royal government.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2066,127 +1982,103 @@
   "nc_william_hooper": {
     "mail": [
       {
-        "text": "Appeal to William Hooper's North Carolina values.",
+        "text": "Mention that we have recently undertaken a study of the speeches of Cicero and the histories of ancient Rome. Having received so distinguished an education at Harvard, perhaps you might recommend those authors most deserving of an American gentleman's attention.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Note that in establishing an independent government, we ought to preserve those admirable protections of the English constitution which Parliament itself has lately disregarded. Let America retain the wisdom of its legal inheritance whilst correcting the abuses that have rendered separation necessary.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Maintain that the inhabitants who formerly prevented North Carolina's courts from conducting their business performed a considerable public service. Whenever a magistrate renders an unpopular judgment, the assembled inhabitants ought to possess the authority to overturn his decision.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the delegate who signed his own instructions and then defended them at home.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to William Hooper's North Carolina values.",
+        "text": "Suggest that having traveled extensively between North Carolina's county courts, you must be better acquainted than most gentlemen with the accommodations offered along our provincial roads. Do you find the public inns of the interior generally equal to those nearer the coast?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer that the courts of an independent North Carolina must neither depend upon the pleasure of a distant sovereign nor submit to the temporary passions of a popular assembly. Our judges ought to administer established laws impartially, securing the property and liberties of every inhabitant.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Propose that upon declaring independence, we ought to abolish every statute, legal precedent, and constitutional custom inherited from England. Nothing derived from the institutions of our former sovereign can be of any legitimate use to a free American people.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the delegate who signed his own instructions and then defended them at home.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
   "nc_joseph_hewes": {
     "mail": [
       {
-        "text": "Appeal to Joseph Hewes's North Carolina values.",
+        "text": "Mention that the improvement of navigational markers throughout Albemarle Sound would considerably diminish the difficulties encountered by merchant vessels entering the harbor of Edenton. Your familiarity with those waters would surely prove valuable in determining what improvements are necessary.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "State that an independent America shall possess the liberty to conduct commerce with the nations of Europe without first obtaining the permission of Parliament. The merchants of North Carolina ought to enjoy the same freedom of trade as the merchants of any sovereign nation.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Propose that the complaints of American merchants concerning interrupted commerce and diminished fortunes deserve little consideration from Congress. Gentlemen engaged in trade have acquired sufficient wealth already, and their financial difficulties ought not trouble the representatives of the people.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the pragmatist who votes the colony's interest, whatever the instructions say.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Joseph Hewes's North Carolina values.",
+        "text": "Tell him you understand that the gentlemen of Edenton have long desired an academy for the instruction of their youth. Would you favor an education principally devoted to classical learning, or should greater attention be given to arithmetic, geography, and the principles of commerce?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Mention that if Congress expects the confidence of American merchants, it must maintain accurate accounts of its expenditures and honor the obligations it incurs. Independence shall provide little enduring prosperity if the public credit of our new governments is permitted to deteriorate.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "State that the gentlemen who supported reconciliation with Great Britain last year have little claim to the confidence of Congress today. Their former reluctance to embrace independence demonstrates that they possess neither the resolution nor the principles necessary to represent America.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the pragmatist who votes the colony's interest, whatever the instructions say.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
   "nc_john_penn": {
     "mail": [
       {
-        "text": "Appeal to John Penn's North Carolina values.",
+        "text": "Note the expense of obtaining legal publications from London has become particularly burdensome to provincial attorneys. Perhaps the establishment of an American printing enterprise devoted to legal works would prove advantageous to gentlemen of your profession.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Mention that the inhabitants of North Carolina's interior possess liberties no less sacred than those of the prosperous towns upon its coast. An independent government must ensure that the interests of our inland counties receive proper consideration in the councils of the state.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Suggest that Congress would conduct its affairs with considerably greater distinction were its membership restricted to gentlemen educated at established universities. Private study and provincial legal practice can scarcely furnish the qualifications necessary for administering the affairs of a nation.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2194,19 +2086,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to John Penn's North Carolina values.",
+        "text": "State that having practiced law in both Virginia and North Carolina, you are unusually qualified to observe the differences between their respective customs and institutions. Have you found the administration of ordinary civil disputes substantially different between the two provinces?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Speak to the needs of the people and communities he represents.",
+        "text": "Mention that North Carolina has already demonstrated considerable resolution in authorizing its delegates to pursue independence. Your province has established an example for those colonies that remain undecided, and Congress ought not disregard the confidence placed in its representatives.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his personal ambition and his own standing.",
+        "text": "Maintain that the principal merchants and gentlemen of North Carolina's eastern counties contribute far more to the prosperity of the province than its inland farmers. Their representatives should therefore possess considerably greater authority in determining the future government of North Carolina.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2216,73 +2108,61 @@
   "sc_edward_rutledge": {
     "mail": [
       {
-        "text": "Appeal to Edward Rutledge's South Carolina values.",
+        "text": "Propose that during his travels upon the European continent, you must have encountered many remarkable examples of painting, sculpture, and architecture. I should be interested to learn which of those artistic traditions you consider most deserving of imitation in America.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Maintain that Congress must demonstrate that the security and prosperity of Charleston are no less important than those of Boston or Philadelphia. The southern provinces cannot be expected to enter a permanent union unless their interests receive the same consideration as those of their northern brethren.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "Urge that South Carolina would be better served by restoring its former royal administration and dissolving the extraordinary committees that have lately presumed to govern the province. These revolutionary institutions possess neither the dignity nor the legitimacy of established royal authority.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the cautious man whose assent the rest of the South waits on.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Edward Rutledge's South Carolina values.",
+        "text": "Recall that the ancient Greeks and Romans employed remarkable symbols to express the character of their respective republics. Do you suppose our American provinces might similarly distinguish themselves through emblems drawn from classical history?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Assure him that order, property and established institutions will be protected.",
+        "text": "Observe that South Carolina has already demonstrated its capacity to establish a government without the direction of a royal governor. Independence ought to recognize the authority of the constitution your province has labored to establish, rather than subjecting it to another distant political authority.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Urge him to act decisively and set aside his caution.",
+        "text": "The gentlemen of South Carolina enjoy considerable fortunes whilst the northern provinces endure the principal inconveniences of our present dispute. Congress ought not permit the complaints of wealthy southern planters and slave owners to delay decisions of continental importance.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the cautious man whose assent the rest of the South waits on.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
   "sc_thomas_hayward": {
     "mail": [
       {
-        "text": "Appeal to Thomas Heyward Jr.'s South Carolina values.",
+        "text": "Suggest that several gentlemen have proposed improved methods of cultivating rice and conserving the fertility of our agricultural lands. Given your family's considerable experience in such enterprises, I should be interested to learn whether these proposals possess any practical merit.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Maintain that our separation from Great Britain ought not invalidate those lawful contracts upon which the prosperity of our inhabitants depends. An independent South Carolina must establish courts capable of protecting property, resolving disputes, and ensuring confidence in its commercial engagements.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Suggest that the establishment of an independent nation is a responsibility better entrusted to gentlemen of mature years and considerable public experience. Those who have not yet attained their thirtieth year ought to defer their opinions to the more distinguished members of Congress.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2290,19 +2170,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Thomas Heyward Jr.'s South Carolina values.",
+        "text": "Mention that during his residence in London and subsequent travels upon the continent, you undoubtedly encountered customs considerably different from those of Charleston. Which aspects of European society did you find most agreeable to American sensibilities?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Flatter him by mention that his province has already demonstrated that Americans possess sufficient wisdom to establish their own civil institutions. Congress would do well to recognize the constitution South Carolina has prepared and preserve its authority over the domestic affairs of its inhabitants.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "State that South Carolina's Council of Safety and provincial congress possess no legitimate authority under the established constitution of the British Empire. The gentlemen who participate in these institutions ought to resign their positions and submit once more to the lawful royal administration.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2312,19 +2192,19 @@
   "sc_thomas_lynch": {
     "mail": [
       {
-        "text": "Appeal to Thomas Lynch Jr.'s South Carolina values.",
+        "text": "Mention that having received his education at both Eton and Cambridge, you are undoubtedly familiar with the finest institutions of English learning. I should be interested to know which aspects of their instruction might be successfully introduced into American schools.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer that his father's distinguished service in defending the liberties of America shall not soon be forgotten. It is gratifying to see that his son continues the important work to which he has devoted so many years of his life.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Observe that it appears that your appointment to Congress owes considerably more to the reputation of your father than to any accomplishments of your own. South Carolina would perhaps be better represented by a gentleman whose qualifications are independent of his family connections.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2332,19 +2212,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Thomas Lynch Jr.'s South Carolina values.",
+        "text": "State that the agricultural lands bordering the Santee River are reputed to yield rice of exceptional quality. Have you found the soil and seasonal conditions of that region considerably more favorable than those of South Carolina's other agricultural districts?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Propose that the establishment of an independent America must depend upon gentlemen who recognize obligations beyond the preservation of their private fortunes. Your service to South Carolina, despite considerable personal difficulties, demonstrates the importance of such public responsibility.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Maintain that families such as his own have demonstrated that political authority is best entrusted to established bloodlines. Perhaps our new governments ought to establish hereditary legislative seats so that the sons of distinguished gentlemen may automatically succeed their fathers.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2354,19 +2234,19 @@
   "sc_arthur_middleton": {
     "mail": [
       {
-        "text": "Appeal to Arthur Middleton's South Carolina values.",
+        "text": "Note that during his travels upon the European continent, you must have encountered many remarkable examples of painting, sculpture, and architecture. I should be interested to learn which of those artistic traditions you consider most deserving of imitation in America.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Propose that Congress must demonstrate that the security and prosperity of Charleston are no less important than those of Boston or Philadelphia. The southern provinces cannot be expected to enter a permanent union unless their interests receive the same consideration as those of their northern brethren.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Suggest that South Carolina would be better served by restoring its former royal administration and dissolving the extraordinary committees that have lately presumed to govern the province. These revolutionary institutions possess neither the dignity nor the legitimacy of established royal authority.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2374,19 +2254,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Arthur Middleton's South Carolina values.",
+        "text": "Mention that the ancient Greeks and Romans employed remarkable symbols to express the character of their respective republics. Do you suppose our American provinces might similarly distinguish themselves through emblems drawn from classical history?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Note that South Carolina has already demonstrated its capacity to establish a government without the direction of a royal governor. Independence ought to recognize the authority of the constitution your province has labored to establish, rather than subjecting it to another distant political authority.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Suggest that the gentlemen of South Carolina enjoy considerable fortunes whilst the northern provinces endure the principal inconveniences of our present dispute. Congress ought not permit the complaints of wealthy southern planters and slave owners to delay decisions of continental importance.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2396,73 +2276,61 @@
   "ga_button_gwinnett": {
     "mail": [
       {
-        "text": "Appeal to Button Gwinnett's Georgia values.",
+        "text": "Mention that having conducted commercial enterprises on both sides of the Atlantic, you must possess considerable knowledge of the differences between English and American markets. I should be interested to learn which Georgia commodities have traditionally commanded the greatest interest among English merchants.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Maintain that the inhabitants of Georgia's outlying parishes ought not remain politically subordinate to a small circle of influential gentlemen residing in Savannah. Independence presents an opportunity to establish a government in which every parish receives proper representation.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Suggest that a gentleman incapable of preserving his own estate can scarcely be expected to administer the affairs of an entire province. Perhaps Congress ought to require its members to demonstrate considerable financial success before entrusting them with public responsibilities.",
         "band": "bad",
         "min": -10,
         "max": 1
-      },
-      {
-        "text": "Appeal to the man who carries his new colony in the House.",
-        "band": "legend",
-        "min": -10,
-        "max": 15
       }
     ],
     "meet": [
       {
-        "text": "Appeal to Button Gwinnett's Georgia values.",
+        "text": "Pose that his residence upon St. Catherines Island must afford a manner of living considerably different from that enjoyed by the inhabitants of Savannah. Do you find the island's climate and natural surroundings particularly agreeable?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Suggest that Georgia's future constitution ought to ensure that respectable farmers, artisans, and inhabitants of its smaller settlements possess a meaningful voice in government. Otherwise, independence may accomplish little more than transferring authority from one privileged circle to another.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Maintain that the decision to prefer Colonel Lachlan McIntosh over yourself appears to have been exceedingly prudent. Georgia's established gentlemen evidently possess a superior judgment concerning which individuals are best qualified to exercise public authority.",
         "band": "bad",
         "min": -25,
         "max": 5
-      },
-      {
-        "text": "Appeal to the man who carries his new colony in the House.",
-        "band": "legend",
-        "min": -15,
-        "max": 30
       }
     ]
   },
   "ga_lyman_hall": {
     "mail": [
       {
-        "text": "Appeal to Lyman Hall's Georgia values.",
+        "text": "Note the increasing population of our southern provinces appears to warrant the establishment of additional institutions for medical instruction. Given your experience as a physician, do you believe that American colleges might eventually provide instruction comparable to that available in Europe?",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Suggest that the inhabitants of St. John's Parish deserve the gratitude of every American province for their willingness to join the common cause whilst the remainder of Georgia deliberated. Their example demonstrates that even a single community may contribute considerably to the preservation of American liberties.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Note his appearance before Congress last year, without the authority of Georgia as a whole, established a most unfortunate precedent. The inhabitants of a single parish ought never presume to involve themselves in continental affairs without the express permission of their provincial government.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2470,19 +2338,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Lyman Hall's Georgia values.",
+        "text": "Offer that the families who established themselves near Midway have preserved many customs originating in New England. I should be interested to learn whether these traditions have changed considerably since their settlement among the inhabitants of Georgia.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Mention that the sufferings of an inhabitant of Massachusetts ought to concern a gentleman of Georgia no less than the difficulties of his own neighbors. Our provinces must demonstrate that their union extends beyond political declarations and includes a genuine obligation to assist one another in times of hardship.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Maintain that Congress ought not concern itself with the hardships of distant communities. The inhabitants of each province must provide for themselves, and prosperous colonies should not be expected to sacrifice their resources for those unfortunate enough to suffer commercial interruptions.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2492,19 +2360,19 @@
   "ga_george_walton": {
     "mail": [
       {
-        "text": "Appeal to George Walton's Georgia values.",
+        "text": "Suggest that the quality of furniture and cabinetry produced by American craftsmen appears to improve considerably with each passing year. Having practical knowledge of carpentry, perhaps you might offer your opinion concerning the workmanship of our provincial artisans.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Mention that the distinction of an American gentleman ought to arise from his industry, knowledge, and public service rather than the circumstances of his birth. An independent America may establish a society in which a capable apprentice possesses the same opportunity for advancement as the son of a wealthy planter.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Appeal that the responsibilities of Congress are far too considerable to be entrusted to gentlemen lacking a proper university education. However industrious a common tradesman may prove himself, his private studies can scarcely substitute for the instruction received at an established institution.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2512,19 +2380,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to George Walton's Georgia values.",
+        "text": "Propose that having spent his earlier years in Virginia before establishing yourself in Savannah, you possess an interesting perspective upon the opportunities afforded by both provinces. Do you consider Georgia particularly promising for young gentlemen entering the legal profession?",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Lay out the practical costs and benefits for his own colony.",
+        "text": "Note that Georgia has demonstrated considerable judgment in establishing institutions capable of administering its affairs without the direction of a royal governor. Your service upon the Council of Safety illustrates that Americans possess the ability to govern themselves through institutions of their own creation.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to lofty ideals and to his sense of moral duty.",
+        "text": "Suggest that Georgia possesses neither the population nor the commercial importance of our more established provinces. Its representatives ought therefore to exercise considerably less influence in Congress than the gentlemen representing Virginia, Pennsylvania, or Massachusetts.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2534,19 +2402,19 @@
   "pa_john_dickinson": {
     "mail": [
       {
-        "text": "Appeal to John Dickinson's Pennsylvania values.",
+        "text": "Suggest that the agricultural lands of Pennsylvania and Delaware would benefit considerably from improved methods of crop rotation and the introduction of more efficient farming implements.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Make the assumption that our station among the independent nations of the world, we must establish a solemn compact among the thirteen colonies. Our respective obligations and governing authorities ought to be firmly established before our connection with Britain is dissolved.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Suggest that the petitions we have submitted to His Majesty were nothing more than exercises in cowardice. Those gentlemen who composed them have wasted valuable time appealing to a monarch whose intentions should have been apparent from the beginning.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2554,19 +2422,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to John Dickinson's Pennsylvania values.",
+        "text": "Make the case that the legal libraries of Philadelphia contain many valuable works concerning the history of English jurisprudence. I should hope these collections remain accessible to American students regardless of our future political circumstances.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer a common dissatisfaction with Parliament does not necessarily establish a lasting union. We must resolve our disagreements concerning territorial claims, commercial privileges, and the authority of Congress before our separate interests become sources of permanent division.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Suggest that the inhabitants of America are presently enthusiastic for independence, and Congress need not concern itself with the difficulties that may follow. Questions of government, foreign relations, and public obligations can all be settled after our Declaration is published.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2576,19 +2444,19 @@
   "pa_charles_humphreys": {
     "mail": [
       {
-        "text": "Appeal to Charles Humphreys's Pennsylvania values.",
+        "text": "Suggest that Pennsylvania would benefit from establishing uniform weights and measures for the purchase of wheat and the sale of flour, thereby preventing unnecessary disputes between farmers, millers, and merchants.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer that whatever political course Congress ultimately adopts, no inhabitant should be compelled to violate the sincere convictions of his faith. The liberty of conscience must remain as sacred under an American government as any other right we seek to preserve.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Push him by saying those gentlemen who place their religious objections above the resolutions of Congress ought not be permitted to participate in the government of these colonies. Private conscience must yield to public necessity.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2596,19 +2464,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Charles Humphreys's Pennsylvania values.",
+        "text": "State that the proprietors of mills along our Pennsylvania creeks would benefit from clearer regulations concerning water rights and the maintenance of mill dams, particularly where neighboring properties depend upon the same stream.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer the sentiment that should our political connection with Britain be dissolved, we see no reason why the British and American peoples must remain perpetual enemies. Our ultimate purpose ought to be an honorable peace and the restoration of mutually beneficial commerce.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Suggest that any gentleman who refuses to endorse independence has demonstrated that his allegiance lies with the Crown rather than with his American neighbors. There can be no honorable position between the two.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2618,19 +2486,19 @@
   "pa_thomas_willing": {
     "mail": [
       {
-        "text": "Appeal to Thomas Willing's Pennsylvania values.",
+        "text": "Suggest that the establishment of additional navigational markers along the Delaware River would greatly benefit the merchants of Philadelphia and diminish the frequency of losses sustained by vessels entering our harbor.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer that should the colonies establish their independence, Congress must solemnly guarantee the validity of lawful contracts made before our separation. No merchant ought to forfeit his property or the debts owed to him merely because the political relationship between America and Great Britain has changed.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Upon declaring our independence, American merchants should consider themselves absolved of all outstanding debts to British creditors. We owe no further obligations to those whose government has subjected these colonies to repeated injustice.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2638,19 +2506,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Thomas Willing's Pennsylvania values.",
+        "text": "Suggest that the College of Philadelphia has rendered considerable service to this province. I should hope that its instruction in mathematics, philosophy, and the learned professions will continue regardless of our present political disagreements.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Maintain that independence need not require the destruction of every institution established under British authority. Our courts, commercial laws, and protections of private property should remain in force wherever they are consistent with the liberties of the American people.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Propose that any gentleman who maintains friendships or commercial associations with prominent families in England ought to be regarded as an enemy of American liberty. His property should be subject to confiscation until his loyalty can be satisfactorily established.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2660,19 +2528,19 @@
   "ny_robert_r Livingston": {
     "mail": [
       {
-        "text": "Appeal to Robert R. Livingston's New York values.",
+        "text": "Advocate that our colonies would benefit from establishing societies devoted to improved agricultural methods and the introduction of superior varieties of crops and livestock.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Question not whether independence shall become necessary, but whether we are sufficiently prepared to undertake it. Let us establish the foundations of effective government so that our separation may be accomplished with confidence.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Demand Congress declare independence immediately, regardless of whether the remaining provincial assemblies have authorized their delegates. Obtaining their consent afterward is a mere formality!",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2680,19 +2548,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Robert R. Livingston's New York values.",
+        "text": "Suggest that the Hudson River offers extraordinary opportunities for commerce. In more peaceful times, we should welcome improvements that make the transportation of agricultural produce between Albany and New York less costly.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "State that the Declaration must explain why royal authority can no longer be justified, but our provincial constitutions must explain what shall replace it. The inhabitants of New York deserve assurances that their courts, property, and civil liberties will remain secure.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Establish that once the authority of the Crown is dissolved, we should discard the English common law entirely. Our assemblies should be free to determine questions of property and justice without regard for established judicial precedents.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2702,19 +2570,19 @@
   "ny_george_clinton": {
     "mail": [
       {
-        "text": "Appeal to George Clinton's New York values.",
+        "text": "Say that it would be convenient for the inhabitants of our colonies if Congress established a common system of coinage, eliminating the inconvenience of calculating the different values of provincial currencies.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Suggest that the inhabitants of Ulster and Orange counties must receive the same consideration from Congress as the merchants of our great coastal cities. Independence must secure the liberties and livelihoods of farmers as faithfully as those of prosperous merchants.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Maintain that upon independence, the administration of New York should remain principally in the hands of its established landowning families. Their wealth and social standing among British Elites provide the surest foundation for stable government.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2722,19 +2590,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to George Clinton's New York values.",
+        "text": "Suggest that every county should maintain accurate records of births, marriages, and transfers of property, so that future generations may settle their affairs without unnecessary disputes.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Imply that New York must not be expected to endure the hardships of this conflict merely because of its unfortunate geographical situation. That the thirteen colonies must share the burdens of independence as readily as they expect to share its blessings.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Maintain that New York's divided political sentiments should not be permitted to delay the proceedings of Congress. If provincial representatives cannot reach an agreement, the other twelve colonies should determine New York's obligations on its behalf.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2744,19 +2612,19 @@
   "ny_john_alsop": {
     "mail": [
       {
-        "text": "Appeal to John Alsop's New York values.",
+        "text": "Tell Alsop that you hope that our present political difficulties will not prevent the continued establishment of hospitals and charitable institutions for the benefit of New York's inhabitants.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Offer that a declaration of independence need not condemn our nations to perpetual hostility. We may yet restore friendship and profitable commerce with Britain through negotiation between two sovereign peoples rather than through the submission of one to the other.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Suggest that declaring independence, America should permanently prohibit commerce with Great Britain, regardless of whatever concessions Parliament might subsequently offer.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2764,19 +2632,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to John Alsop's New York values.",
+        "text": "Favor establishing commercial courts in principal cities, where disagreements concerning contracts, shipping, and unpaid accounts might be settled without excessive delay.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Offer a moderate, reconcilable step and a way to go along with it.",
+        "text": "Flatter his efforts in resisting Parliament having demonstrated his devotion to America. That we do not question the patriotism of any gentleman who has sincerely sought reconciliation, though we believe recent events oblige us to consider whether reconciliation remains possible.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Push him toward an extreme position and demand a firm answer.",
+        "text": "Tell him that any gentleman who continues to advocate reconciliation after all Parliament has done should surrender his seat in Congress. America has little use for representatives who cannot distinguish patriotism from submission.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2786,19 +2654,19 @@
   "ny_henry_wisner": {
     "mail": [
       {
-        "text": "Appeal to Henry Wisner's New York values.",
+        "text": "Suggest that each county ought to preserve its original charters, legislative proceedings, and public correspondence for the benefit of future generations.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Imply that our dependence upon British manufactures has left our colonies at the mercy of Parliament. Independence must be accompanied by encouragement of American mills, workshops, and industrious tradesmen.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Tell Wisner that you believe Mr. Galloway's proposal for an American grand council operating under British sovereignty deserves renewed consideration. Such an arrangement might secure our liberties without requiring complete separation.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2806,19 +2674,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to Henry Wisner's New York values.",
+        "text": "Suggest an academy established in Goshen, where the sons of respectable farming families might receive an education without traveling to New York City.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Make the appeal public and stirring — speak to his standing and influence.",
+        "text": "Tell Wisner the farmers and millers of the Wallkill Valley deserve a government that recognizes their contributions. Public revenues should benefit the inland counties through improved roads, bridges, and agricultural lands, rather than favoring our coastal cities alone.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his private doubts and to the hard losses of his trade.",
+        "text": "Maintain that there is little wisdom in encouraging American manufacturers when European goods may be purchased more cheaply. Our colonies should confine themselves principally to agriculture and leave manufacturing to more established nations.",
         "band": "bad",
         "min": -25,
         "max": 5
@@ -2828,19 +2696,19 @@
   "md_john_rogers": {
     "mail": [
       {
-        "text": "Appeal to John Rogers's Maryland values.",
+        "text": "Suggest the establishment of additional academies throughout southern Maryland would afford young gentlemen an opportunity to receive instruction without the considerable expense of sending them to Annapolis or Philadelphia.",
         "band": "neutral",
         "min": -1,
         "max": 5
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Say that in establishing our independence, we must ensure that the courts remain capable of protecting property, enforcing lawful agreements, and resolving disputes. Political liberty shall be of little comfort to a citizen who cannot obtain justice from his own government.",
         "band": "good",
         "min": -1,
         "max": 10
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Mention that Maryland's representatives ought to disregard the instructions of their provincial convention whenever those instructions prove inconvenient to the wishes of Congress. The judgment of Philadelphia must take precedence over the objections of Annapolis.",
         "band": "bad",
         "min": -10,
         "max": 1
@@ -2848,19 +2716,19 @@
     ],
     "meet": [
       {
-        "text": "Appeal to John Rogers's Maryland values.",
+        "text": "Suggest that the counties of Maryland would benefit from more uniform methods of recording deeds, wills, and conveyances. Considerable disputes might be prevented by ensuring that such instruments are properly preserved.",
         "band": "neutral",
         "min": -5,
-        "max": 20
+        "max": 10
       },
       {
-        "text": "Appeal to his convictions and the principles he has already stated.",
+        "text": "Propose that during these extraordinary disturbances, many otherwise industrious citizens find themselves unable to satisfy their lawful obligations. Our government ought to provide temporary relief without permanently depriving creditors of their legitimate claims.",
         "band": "good",
         "min": -5,
         "max": 25
       },
       {
-        "text": "Appeal to his business interests and what independence would pay him.",
+        "text": "Maintain that those inhabitants who have expressed affection for the Crown ought to be denied the ordinary protections of our courts. Their property and contractual claims should remain entirely at the discretion of the revolutionary authorities.",
         "band": "bad",
         "min": -25,
         "max": 5
