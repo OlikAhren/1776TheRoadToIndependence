@@ -34,6 +34,16 @@ cp -r dist/delegate-images "$PAGES/delegate-images"
 cp dist/index.html "$PAGES/index.html"
 cp dist/original-thirteen-colonies.png "$PAGES/original-thirteen-colonies.png"
 
+step "check the built page uses relative asset paths"
+# The site is a GitHub Pages *project* page under /1776TheRoadToIndependence/. Absolute
+# "/assets/..." links would point at the domain root and 404, leaving a blank page.
+if grep -q '"/assets/\|"/delegate-images/\|"/original-thirteen' "$PAGES/index.html"; then
+  echo "FAIL: the built index.html uses absolute asset paths; it would not load on the Pages sub-path"
+  grep -o '"/[a-z-]*/[^"]*"' "$PAGES/index.html" | head -5
+  exit 1
+fi
+echo "  asset paths are relative"
+
 step "commit + push the Pages repo"
 cd "$PAGES"
 git add -A
@@ -58,5 +68,11 @@ for i in $(seq 1 12); do
   if [ "$LIVE_BUNDLE" = "$BUNDLE" ] && [ "$CODE" = "200" ]; then OK=1; break; fi
 done
 [ "$OK" = "1" ] || { echo "LIVE VERIFY FAILED"; exit 1; }
+echo
+echo "published $BUNDLE -> $LIVE"
+
+step "boot the live game in a browser"
+# A 200 from the CDN only says the file exists. Load the page and check the app really mounts.
+node "$WS/tools/verify-live.mjs" "$LIVE" || { echo "the live page does not work"; exit 1; }
 echo
 echo "published $BUNDLE -> $LIVE"
